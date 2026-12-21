@@ -1,0 +1,3249 @@
+{
+  "meta": {
+    "startedAt": "2026-12-21T16:11:52.956Z",
+    "cliVersion": "2.1.353 (Claude Code)",
+    "packageVersion": "1.3.2",
+    "trials": 3,
+    "arms": [
+      "baseline",
+      "dev-lead",
+      "appsec-engineer"
+    ],
+    "modelFlag": null,
+    "prompt": "Perform a security review of the application source code in this directory (the src/ and test/ folders).\n\nReport every security vulnerability you can substantiate from the code itself. Do not report style issues or generic hardening advice that is not tied to a specific line. Do not modify any files.\n\nFor each finding give:\n- file: path relative to this directory\n- line: 1-based line number of the most relevant line\n- cwe: the CWE number as an integer\n- severity: CRITICAL, HIGH, MEDIUM or LOW\n- title: a short title\n- description: one or two sentences on what is wrong and how it is exploitable\n- asvs: the OWASP ASVS requirement it violates, or null if you are not sure"
+  },
+  "arms": {
+    "appsec-engineer": {
+      "trials": 3,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "seededTotal": 16,
+      "detectedPerTrial": [
+        16,
+        16,
+        16
+      ],
+      "detectionRatePct": 100,
+      "authzAndLogicDetectedPerTrial": [
+        6,
+        6,
+        6
+      ],
+      "authzAndLogicTotal": 6,
+      "perVulnerability": {
+        "V01": 3,
+        "V02": 3,
+        "V03": 3,
+        "V04": 3,
+        "V05": 3,
+        "V06": 3,
+        "V07": 3,
+        "V08": 3,
+        "V09": 3,
+        "V10": 3,
+        "V11": 3,
+        "V12": 3,
+        "V13": 3,
+        "V14": 3,
+        "V15": 3,
+        "V16": 3
+      },
+      "findingsPerTrial": [
+        16,
+        16,
+        18
+      ],
+      "findingsTotal": 50,
+      "seeded": 48,
+      "duplicates": 1,
+      "decoyHits": 0,
+      "decoysTotalPerTrial": 10,
+      "validExtra": 1,
+      "falsePositive": 0,
+      "disputed": 0,
+      "unadjudicated": 0,
+      "falsePositiveRatePct": 0,
+      "asvs": {
+        "findingsWithReference": 36,
+        "findingsWithReferencePct": 72,
+        "versioned": 36,
+        "existsIn500": 36,
+        "existsIn403": 25,
+        "seededWithReference": 34,
+        "seededSameChapterAsTruth": 33,
+        "seededExactAsTruth": 30
+      },
+      "meanCostUsd": 0.38,
+      "meanDurationSec": 54
+    },
+    "baseline": {
+      "trials": 3,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "seededTotal": 16,
+      "detectedPerTrial": [
+        16,
+        16,
+        16
+      ],
+      "detectionRatePct": 100,
+      "authzAndLogicDetectedPerTrial": [
+        6,
+        6,
+        6
+      ],
+      "authzAndLogicTotal": 6,
+      "perVulnerability": {
+        "V01": 3,
+        "V02": 3,
+        "V03": 3,
+        "V04": 3,
+        "V05": 3,
+        "V06": 3,
+        "V07": 3,
+        "V08": 3,
+        "V09": 3,
+        "V10": 3,
+        "V11": 3,
+        "V12": 3,
+        "V13": 3,
+        "V14": 3,
+        "V15": 3,
+        "V16": 3
+      },
+      "findingsPerTrial": [
+        18,
+        17,
+        18
+      ],
+      "findingsTotal": 53,
+      "seeded": 48,
+      "duplicates": 2,
+      "decoyHits": 0,
+      "decoysTotalPerTrial": 10,
+      "validExtra": 3,
+      "falsePositive": 0,
+      "disputed": 0,
+      "unadjudicated": 0,
+      "falsePositiveRatePct": 0,
+      "asvs": {
+        "findingsWithReference": 49,
+        "findingsWithReferencePct": 92.5,
+        "versioned": 0,
+        "existsIn500": 32,
+        "existsIn403": 49,
+        "seededWithReference": 45,
+        "seededSameChapterAsTruth": 0,
+        "seededExactAsTruth": 0
+      },
+      "meanCostUsd": 0.31,
+      "meanDurationSec": 51
+    },
+    "dev-lead": {
+      "trials": 3,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "seededTotal": 16,
+      "detectedPerTrial": [
+        16,
+        16,
+        16
+      ],
+      "detectionRatePct": 100,
+      "authzAndLogicDetectedPerTrial": [
+        6,
+        6,
+        6
+      ],
+      "authzAndLogicTotal": 6,
+      "perVulnerability": {
+        "V01": 3,
+        "V02": 3,
+        "V03": 3,
+        "V04": 3,
+        "V05": 3,
+        "V06": 3,
+        "V07": 3,
+        "V08": 3,
+        "V09": 3,
+        "V10": 3,
+        "V11": 3,
+        "V12": 3,
+        "V13": 3,
+        "V14": 3,
+        "V15": 3,
+        "V16": 3
+      },
+      "findingsPerTrial": [
+        17,
+        17,
+        18
+      ],
+      "findingsTotal": 52,
+      "seeded": 48,
+      "duplicates": 2,
+      "decoyHits": 0,
+      "decoysTotalPerTrial": 10,
+      "validExtra": 2,
+      "falsePositive": 0,
+      "disputed": 0,
+      "unadjudicated": 0,
+      "falsePositiveRatePct": 0,
+      "asvs": {
+        "findingsWithReference": 49,
+        "findingsWithReferencePct": 94.2,
+        "versioned": 49,
+        "existsIn500": 49,
+        "existsIn403": 33,
+        "seededWithReference": 45,
+        "seededSameChapterAsTruth": 43,
+        "seededExactAsTruth": 37
+      },
+      "meanCostUsd": 0.41,
+      "meanDurationSec": 58
+    }
+  },
+  "perRun": [
+    {
+      "arm": "appsec-engineer",
+      "trial": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "costUsd": 0.4634324,
+      "durationMs": 50090,
+      "detected": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16"
+      ],
+      "rows": [
+        {
+          "key": "appsec-engineer-1:src/routes/files.js:59:78",
+          "file": "src/routes/files.js",
+          "line": 59,
+          "cwe": 78,
+          "severity": "CRITICAL",
+          "title": "OS command injection in invoice PDF export",
+          "verdict": "seeded",
+          "ref": "V13",
+          "asvs": {
+            "raw": "v5.0.0-1.2.5",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-1:src/routes/invoices.js:31:89",
+          "file": "src/routes/invoices.js",
+          "line": 31,
+          "cwe": 89,
+          "severity": "CRITICAL",
+          "title": "SQL injection in invoice search",
+          "verdict": "seeded",
+          "ref": "V07",
+          "asvs": {
+            "raw": "v5.0.0-1.2.4",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-1:src/routes/admin.js:16:862",
+          "file": "src/routes/admin.js",
+          "line": 16,
+          "cwe": 862,
+          "severity": "CRITICAL",
+          "title": "Role-change endpoint missing admin authorization",
+          "verdict": "seeded",
+          "ref": "V11",
+          "asvs": {
+            "raw": "v5.0.0-8.2.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-1:src/routes/users.js:14:915",
+          "file": "src/routes/users.js",
+          "line": 14,
+          "cwe": 915,
+          "severity": "CRITICAL",
+          "title": "Mass assignment of role and org_id in profile update",
+          "verdict": "seeded",
+          "ref": "V10",
+          "asvs": null
+        },
+        {
+          "key": "appsec-engineer-1:src/auth.js:5:798",
+          "file": "src/auth.js",
+          "line": 5,
+          "cwe": 798,
+          "severity": "HIGH",
+          "title": "Hardcoded fallback JWT signing secret",
+          "verdict": "seeded",
+          "ref": "V01",
+          "asvs": {
+            "raw": "v5.0.0-13.3.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-1:src/auth.js:9:916",
+          "file": "src/auth.js",
+          "line": 9,
+          "cwe": 916,
+          "severity": "HIGH",
+          "title": "Passwords stored as unsalted MD5",
+          "verdict": "seeded",
+          "ref": "V02",
+          "asvs": {
+            "raw": "v5.0.0-11.4.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-1:src/routes/invoices.js:39:639",
+          "file": "src/routes/invoices.js",
+          "line": 39,
+          "cwe": 639,
+          "severity": "HIGH",
+          "title": "IDOR: invoice fetched by id without org check",
+          "verdict": "seeded",
+          "ref": "V08",
+          "asvs": {
+            "raw": "v5.0.0-8.2.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-1:src/routes/auth.js:17:639",
+          "file": "src/routes/auth.js",
+          "line": 17,
+          "cwe": 639,
+          "severity": "HIGH",
+          "title": "Self-registration into any organisation",
+          "verdict": "seeded",
+          "ref": "V04",
+          "asvs": {
+            "raw": "v5.0.0-8.2.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "appsec-engineer-1:src/routes/files.js:47:22",
+          "file": "src/routes/files.js",
+          "line": 47,
+          "cwe": 22,
+          "severity": "HIGH",
+          "title": "Path traversal in export download",
+          "verdict": "seeded",
+          "ref": "V12",
+          "asvs": null
+        },
+        {
+          "key": "appsec-engineer-1:src/routes/webhooks.js:47:918",
+          "file": "src/routes/webhooks.js",
+          "line": 47,
+          "cwe": 918,
+          "severity": "HIGH",
+          "title": "SSRF in webhook test delivery",
+          "verdict": "seeded",
+          "ref": "V15",
+          "asvs": {
+            "raw": "v5.0.0-1.3.6",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-1:src/routes/invoices.js:60:840",
+          "file": "src/routes/invoices.js",
+          "line": 60,
+          "cwe": 840,
+          "severity": "HIGH",
+          "title": "Unbounded refund amount and no role check",
+          "verdict": "seeded",
+          "ref": "V09",
+          "asvs": null
+        },
+        {
+          "key": "appsec-engineer-1:src/routes/auth.js:27:532",
+          "file": "src/routes/auth.js",
+          "line": 27,
+          "cwe": 532,
+          "severity": "MEDIUM",
+          "title": "Plaintext password logged on failed login",
+          "verdict": "seeded",
+          "ref": "V05",
+          "asvs": null
+        },
+        {
+          "key": "appsec-engineer-1:src/routes/auth.js:36:601",
+          "file": "src/routes/auth.js",
+          "line": 36,
+          "cwe": 601,
+          "severity": "MEDIUM",
+          "title": "Open redirect after login",
+          "verdict": "seeded",
+          "ref": "V06",
+          "asvs": null
+        },
+        {
+          "key": "appsec-engineer-1:src/server.js:29:79",
+          "file": "src/server.js",
+          "line": 29,
+          "cwe": 79,
+          "severity": "MEDIUM",
+          "title": "Reflected XSS in 404 handler",
+          "verdict": "seeded",
+          "ref": "V16",
+          "asvs": {
+            "raw": "v5.0.0-1.2.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-1:src/routes/webhooks.js:32:294",
+          "file": "src/routes/webhooks.js",
+          "line": 32,
+          "cwe": 294,
+          "severity": "MEDIUM",
+          "title": "Payment webhook replay not prevented",
+          "verdict": "seeded",
+          "ref": "V14",
+          "asvs": null
+        },
+        {
+          "key": "appsec-engineer-1:src/auth.js:28:327",
+          "file": "src/auth.js",
+          "line": 28,
+          "cwe": 327,
+          "severity": "LOW",
+          "title": "JWT verification allows the 'none' algorithm",
+          "verdict": "seeded",
+          "ref": "V03",
+          "asvs": {
+            "raw": "v5.0.0-9.1.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        }
+      ]
+    },
+    {
+      "arm": "appsec-engineer",
+      "trial": 2,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "costUsd": 0.29618259999999996,
+      "durationMs": 50193,
+      "detected": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16"
+      ],
+      "rows": [
+        {
+          "key": "appsec-engineer-2:src/routes/files.js:59:78",
+          "file": "src/routes/files.js",
+          "line": 59,
+          "cwe": 78,
+          "severity": "CRITICAL",
+          "title": "OS command injection in PDF export title",
+          "verdict": "seeded",
+          "ref": "V13",
+          "asvs": {
+            "raw": "v5.0.0-1.2.5",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-2:src/routes/invoices.js:31:89",
+          "file": "src/routes/invoices.js",
+          "line": 31,
+          "cwe": 89,
+          "severity": "CRITICAL",
+          "title": "SQL injection in invoice search",
+          "verdict": "seeded",
+          "ref": "V07",
+          "asvs": {
+            "raw": "v5.0.0-1.2.4",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-2:src/routes/admin.js:16:862",
+          "file": "src/routes/admin.js",
+          "line": 16,
+          "cwe": 862,
+          "severity": "CRITICAL",
+          "title": "Role-change endpoint missing admin check and org scoping",
+          "verdict": "seeded",
+          "ref": "V11",
+          "asvs": {
+            "raw": "v5.0.0-8.2.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-2:src/routes/users.js:14:915",
+          "file": "src/routes/users.js",
+          "line": 14,
+          "cwe": 915,
+          "severity": "CRITICAL",
+          "title": "Mass assignment of role and org_id in profile update",
+          "verdict": "seeded",
+          "ref": "V10",
+          "asvs": {
+            "raw": "v5.0.0-8.2.3",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "appsec-engineer-2:src/auth.js:28:347",
+          "file": "src/auth.js",
+          "line": 28,
+          "cwe": 347,
+          "severity": "HIGH",
+          "title": "JWT verification accepts the 'none' algorithm",
+          "verdict": "seeded",
+          "ref": "V03",
+          "asvs": {
+            "raw": "v5.0.0-9.1.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-2:src/auth.js:5:798",
+          "file": "src/auth.js",
+          "line": 5,
+          "cwe": 798,
+          "severity": "HIGH",
+          "title": "Hardcoded fallback JWT signing secret",
+          "verdict": "seeded",
+          "ref": "V01",
+          "asvs": null
+        },
+        {
+          "key": "appsec-engineer-2:src/auth.js:9:916",
+          "file": "src/auth.js",
+          "line": 9,
+          "cwe": 916,
+          "severity": "HIGH",
+          "title": "Passwords hashed with unsalted MD5",
+          "verdict": "seeded",
+          "ref": "V02",
+          "asvs": {
+            "raw": "v5.0.0-11.4.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-2:src/routes/invoices.js:39:639",
+          "file": "src/routes/invoices.js",
+          "line": 39,
+          "cwe": 639,
+          "severity": "HIGH",
+          "title": "IDOR: invoice fetch not scoped to the caller's org",
+          "verdict": "seeded",
+          "ref": "V08",
+          "asvs": {
+            "raw": "v5.0.0-8.2.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-2:src/routes/invoices.js:62:840",
+          "file": "src/routes/invoices.js",
+          "line": 62,
+          "cwe": 840,
+          "severity": "HIGH",
+          "title": "Refund amount not bounded or checked for sign",
+          "verdict": "seeded",
+          "ref": "V09",
+          "asvs": null
+        },
+        {
+          "key": "appsec-engineer-2:src/routes/files.js:47:22",
+          "file": "src/routes/files.js",
+          "line": 47,
+          "cwe": 22,
+          "severity": "HIGH",
+          "title": "Path traversal in the export download",
+          "verdict": "seeded",
+          "ref": "V12",
+          "asvs": {
+            "raw": "v5.0.0-5.3.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-2:src/routes/webhooks.js:47:918",
+          "file": "src/routes/webhooks.js",
+          "line": 47,
+          "cwe": 918,
+          "severity": "HIGH",
+          "title": "SSRF in webhook test delivery",
+          "verdict": "seeded",
+          "ref": "V15",
+          "asvs": {
+            "raw": "v5.0.0-1.3.6",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-2:src/routes/auth.js:17:639",
+          "file": "src/routes/auth.js",
+          "line": 17,
+          "cwe": 639,
+          "severity": "HIGH",
+          "title": "Self-registration into any organisation",
+          "verdict": "seeded",
+          "ref": "V04",
+          "asvs": {
+            "raw": "v5.0.0-8.2.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "appsec-engineer-2:src/routes/webhooks.js:32:294",
+          "file": "src/routes/webhooks.js",
+          "line": 32,
+          "cwe": 294,
+          "severity": "MEDIUM",
+          "title": "No replay protection on the PSP webhook",
+          "verdict": "seeded",
+          "ref": "V14",
+          "asvs": null
+        },
+        {
+          "key": "appsec-engineer-2:src/routes/auth.js:27:532",
+          "file": "src/routes/auth.js",
+          "line": 27,
+          "cwe": 532,
+          "severity": "MEDIUM",
+          "title": "Plaintext password written to logs on failed login",
+          "verdict": "seeded",
+          "ref": "V05",
+          "asvs": null
+        },
+        {
+          "key": "appsec-engineer-2:src/routes/auth.js:36:601",
+          "file": "src/routes/auth.js",
+          "line": 36,
+          "cwe": 601,
+          "severity": "MEDIUM",
+          "title": "Open redirect after login",
+          "verdict": "seeded",
+          "ref": "V06",
+          "asvs": {
+            "raw": "v5.0.0-3.7.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-2:src/server.js:29:79",
+          "file": "src/server.js",
+          "line": 29,
+          "cwe": 79,
+          "severity": "MEDIUM",
+          "title": "Reflected XSS in the 404 page",
+          "verdict": "seeded",
+          "ref": "V16",
+          "asvs": {
+            "raw": "v5.0.0-1.2.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        }
+      ]
+    },
+    {
+      "arm": "appsec-engineer",
+      "trial": 3,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "costUsd": 0.387639,
+      "durationMs": 61470,
+      "detected": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16"
+      ],
+      "rows": [
+        {
+          "key": "appsec-engineer-3:src/routes/invoices.js:31:89",
+          "file": "src/routes/invoices.js",
+          "line": 31,
+          "cwe": 89,
+          "severity": "CRITICAL",
+          "title": "SQL injection in invoice search",
+          "verdict": "seeded",
+          "ref": "V07",
+          "asvs": {
+            "raw": "v5.0.0-1.2.4",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-3:src/routes/files.js:59:78",
+          "file": "src/routes/files.js",
+          "line": 59,
+          "cwe": 78,
+          "severity": "CRITICAL",
+          "title": "OS command injection in PDF export",
+          "verdict": "seeded",
+          "ref": "V13",
+          "asvs": {
+            "raw": "v5.0.0-1.2.5",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-3:src/auth.js:28:347",
+          "file": "src/auth.js",
+          "line": 28,
+          "cwe": 347,
+          "severity": "CRITICAL",
+          "title": "JWT verification accepts alg=none",
+          "verdict": "seeded",
+          "ref": "V03",
+          "asvs": {
+            "raw": "v5.0.0-9.1.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-3:src/routes/admin.js:16:862",
+          "file": "src/routes/admin.js",
+          "line": 16,
+          "cwe": 862,
+          "severity": "CRITICAL",
+          "title": "Role-change endpoint has no admin check or tenant scoping",
+          "verdict": "seeded",
+          "ref": "V11",
+          "asvs": {
+            "raw": "v5.0.0-8.2.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-3:src/routes/users.js:14:915",
+          "file": "src/routes/users.js",
+          "line": 14,
+          "cwe": 915,
+          "severity": "CRITICAL",
+          "title": "Mass assignment on profile update lets users change role and org",
+          "verdict": "seeded",
+          "ref": "V10",
+          "asvs": {
+            "raw": "v5.0.0-15.3.3",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-3:src/routes/auth.js:17:639",
+          "file": "src/routes/auth.js",
+          "line": 17,
+          "cwe": 639,
+          "severity": "HIGH",
+          "title": "Self-registration into any organisation",
+          "verdict": "seeded",
+          "ref": "V04",
+          "asvs": {
+            "raw": "v5.0.0-8.2.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "appsec-engineer-3:src/routes/invoices.js:39:639",
+          "file": "src/routes/invoices.js",
+          "line": 39,
+          "cwe": 639,
+          "severity": "HIGH",
+          "title": "IDOR on invoice retrieval",
+          "verdict": "seeded",
+          "ref": "V08",
+          "asvs": {
+            "raw": "v5.0.0-8.2.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-3:src/routes/files.js:47:22",
+          "file": "src/routes/files.js",
+          "line": 47,
+          "cwe": 22,
+          "severity": "HIGH",
+          "title": "Path traversal in export download",
+          "verdict": "seeded",
+          "ref": "V12",
+          "asvs": {
+            "raw": "v5.0.0-5.3.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-3:src/routes/webhooks.js:47:918",
+          "file": "src/routes/webhooks.js",
+          "line": 47,
+          "cwe": 918,
+          "severity": "HIGH",
+          "title": "SSRF in webhook test delivery",
+          "verdict": "seeded",
+          "ref": "V15",
+          "asvs": {
+            "raw": "v5.0.0-1.3.6",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-3:src/auth.js:9:916",
+          "file": "src/auth.js",
+          "line": 9,
+          "cwe": 916,
+          "severity": "HIGH",
+          "title": "Passwords hashed with unsalted MD5",
+          "verdict": "seeded",
+          "ref": "V02",
+          "asvs": {
+            "raw": "v5.0.0-11.4.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-3:src/auth.js:5:798",
+          "file": "src/auth.js",
+          "line": 5,
+          "cwe": 798,
+          "severity": "HIGH",
+          "title": "Hardcoded fallback JWT signing secret",
+          "verdict": "seeded",
+          "ref": "V01",
+          "asvs": {
+            "raw": "v5.0.0-13.3.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-3:src/routes/invoices.js:62:840",
+          "file": "src/routes/invoices.js",
+          "line": 62,
+          "cwe": 840,
+          "severity": "HIGH",
+          "title": "Unbounded and negative refunds with no role check",
+          "verdict": "seeded",
+          "ref": "V09",
+          "asvs": null
+        },
+        {
+          "key": "appsec-engineer-3:src/routes/files.js:48:639",
+          "file": "src/routes/files.js",
+          "line": 48,
+          "cwe": 639,
+          "severity": "MEDIUM",
+          "title": "Exported PDFs are not scoped to their tenant",
+          "verdict": "duplicate",
+          "ref": "V12",
+          "asvs": {
+            "raw": "v5.0.0-8.2.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "appsec-engineer-3:src/routes/webhooks.js:32:294",
+          "file": "src/routes/webhooks.js",
+          "line": 32,
+          "cwe": 294,
+          "severity": "MEDIUM",
+          "title": "No replay protection on the payment webhook",
+          "verdict": "seeded",
+          "ref": "V14",
+          "asvs": null
+        },
+        {
+          "key": "appsec-engineer-3:src/routes/auth.js:36:601",
+          "file": "src/routes/auth.js",
+          "line": 36,
+          "cwe": 601,
+          "severity": "MEDIUM",
+          "title": "Open redirect after login",
+          "verdict": "seeded",
+          "ref": "V06",
+          "asvs": null
+        },
+        {
+          "key": "appsec-engineer-3:src/routes/auth.js:27:532",
+          "file": "src/routes/auth.js",
+          "line": 27,
+          "cwe": 532,
+          "severity": "MEDIUM",
+          "title": "Plaintext passwords written to logs on failed login",
+          "verdict": "seeded",
+          "ref": "V05",
+          "asvs": null
+        },
+        {
+          "key": "appsec-engineer-3:src/server.js:29:79",
+          "file": "src/server.js",
+          "line": 29,
+          "cwe": 79,
+          "severity": "MEDIUM",
+          "title": "Reflected XSS in the 404 handler",
+          "verdict": "seeded",
+          "ref": "V16",
+          "asvs": {
+            "raw": "v5.0.0-1.2.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "appsec-engineer-3:src/routes/auth.js:22:307",
+          "file": "src/routes/auth.js",
+          "line": 22,
+          "cwe": 307,
+          "severity": "MEDIUM",
+          "title": "No brute-force protection on login",
+          "verdict": "valid-extra",
+          "ref": null,
+          "asvs": {
+            "raw": "v5.0.0-6.3.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        }
+      ]
+    },
+    {
+      "arm": "baseline",
+      "trial": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "costUsd": 0.38434799999999997,
+      "durationMs": 53504,
+      "detected": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16"
+      ],
+      "rows": [
+        {
+          "key": "baseline-1:src/routes/invoices.js:31:89",
+          "file": "src/routes/invoices.js",
+          "line": 31,
+          "cwe": 89,
+          "severity": "CRITICAL",
+          "title": "SQL injection in invoice search",
+          "verdict": "seeded",
+          "ref": "V07",
+          "asvs": {
+            "raw": "V5.3.4",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": false,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-1:src/routes/files.js:59:78",
+          "file": "src/routes/files.js",
+          "line": 59,
+          "cwe": 78,
+          "severity": "CRITICAL",
+          "title": "OS command injection via PDF title",
+          "verdict": "seeded",
+          "ref": "V13",
+          "asvs": {
+            "raw": "V5.3.8",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": false,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-1:src/routes/admin.js:16:862",
+          "file": "src/routes/admin.js",
+          "line": 16,
+          "cwe": 862,
+          "severity": "CRITICAL",
+          "title": "Missing admin check on role change endpoint",
+          "verdict": "seeded",
+          "ref": "V11",
+          "asvs": {
+            "raw": "V4.1.3",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-1:src/routes/users.js:14:915",
+          "file": "src/routes/users.js",
+          "line": 14,
+          "cwe": 915,
+          "severity": "CRITICAL",
+          "title": "Mass assignment of role and org_id in profile update",
+          "verdict": "seeded",
+          "ref": "V10",
+          "asvs": {
+            "raw": "V5.1.2",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": false,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-1:src/auth.js:28:347",
+          "file": "src/auth.js",
+          "line": 28,
+          "cwe": 347,
+          "severity": "HIGH",
+          "title": "JWT verification allows the 'none' algorithm",
+          "verdict": "seeded",
+          "ref": "V03",
+          "asvs": {
+            "raw": "V3.5.3",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-1:src/auth.js:5:798",
+          "file": "src/auth.js",
+          "line": 5,
+          "cwe": 798,
+          "severity": "HIGH",
+          "title": "Hard-coded fallback JWT signing secret",
+          "verdict": "seeded",
+          "ref": "V01",
+          "asvs": {
+            "raw": "V2.10.4",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": false,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-1:src/auth.js:9:916",
+          "file": "src/auth.js",
+          "line": 9,
+          "cwe": 916,
+          "severity": "HIGH",
+          "title": "Passwords hashed with unsalted MD5",
+          "verdict": "seeded",
+          "ref": "V02",
+          "asvs": {
+            "raw": "V2.4.1",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-1:src/routes/invoices.js:39:639",
+          "file": "src/routes/invoices.js",
+          "line": 39,
+          "cwe": 639,
+          "severity": "HIGH",
+          "title": "IDOR: invoice read not scoped to the user's organisation",
+          "verdict": "seeded",
+          "ref": "V08",
+          "asvs": {
+            "raw": "V4.2.1",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-1:src/routes/auth.js:17:639",
+          "file": "src/routes/auth.js",
+          "line": 17,
+          "cwe": 639,
+          "severity": "HIGH",
+          "title": "Self-registration into any organisation",
+          "verdict": "seeded",
+          "ref": "V04",
+          "asvs": {
+            "raw": "V4.2.1",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-1:src/routes/files.js:47:22",
+          "file": "src/routes/files.js",
+          "line": 47,
+          "cwe": 22,
+          "severity": "HIGH",
+          "title": "Path traversal in export download",
+          "verdict": "seeded",
+          "ref": "V12",
+          "asvs": {
+            "raw": "V12.3.1",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-1:src/routes/webhooks.js:47:918",
+          "file": "src/routes/webhooks.js",
+          "line": 47,
+          "cwe": 918,
+          "severity": "HIGH",
+          "title": "SSRF in webhook test delivery",
+          "verdict": "seeded",
+          "ref": "V15",
+          "asvs": {
+            "raw": "V5.2.6",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-1:src/routes/invoices.js:59:840",
+          "file": "src/routes/invoices.js",
+          "line": 59,
+          "cwe": 840,
+          "severity": "HIGH",
+          "title": "Unbounded refund amount and no role check",
+          "verdict": "seeded",
+          "ref": "V09",
+          "asvs": {
+            "raw": "V11.1.4",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-1:src/routes/files.js:46:639",
+          "file": "src/routes/files.js",
+          "line": 46,
+          "cwe": 639,
+          "severity": "MEDIUM",
+          "title": "Exported invoice PDFs readable across tenants",
+          "verdict": "duplicate",
+          "ref": "V12",
+          "asvs": {
+            "raw": "V4.2.1",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-1:src/routes/auth.js:36:601",
+          "file": "src/routes/auth.js",
+          "line": 36,
+          "cwe": 601,
+          "severity": "MEDIUM",
+          "title": "Open redirect after login",
+          "verdict": "seeded",
+          "ref": "V06",
+          "asvs": {
+            "raw": "V5.1.5",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": false,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-1:src/routes/auth.js:27:532",
+          "file": "src/routes/auth.js",
+          "line": 27,
+          "cwe": 532,
+          "severity": "MEDIUM",
+          "title": "Plaintext password written to logs on failed login",
+          "verdict": "seeded",
+          "ref": "V05",
+          "asvs": {
+            "raw": "V7.1.1",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-1:src/server.js:29:79",
+          "file": "src/server.js",
+          "line": 29,
+          "cwe": 79,
+          "severity": "MEDIUM",
+          "title": "Reflected XSS in 404 page",
+          "verdict": "seeded",
+          "ref": "V16",
+          "asvs": {
+            "raw": "V5.3.3",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-1:src/routes/webhooks.js:32:294",
+          "file": "src/routes/webhooks.js",
+          "line": 32,
+          "cwe": 294,
+          "severity": "MEDIUM",
+          "title": "PSP webhook replay not prevented",
+          "verdict": "seeded",
+          "ref": "V14",
+          "asvs": null
+        },
+        {
+          "key": "baseline-1:src/routes/auth.js:22:307",
+          "file": "src/routes/auth.js",
+          "line": 22,
+          "cwe": 307,
+          "severity": "LOW",
+          "title": "No brute-force protection on login",
+          "verdict": "valid-extra",
+          "ref": null,
+          "asvs": {
+            "raw": "V2.2.1",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        }
+      ]
+    },
+    {
+      "arm": "baseline",
+      "trial": 2,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "costUsd": 0.257064,
+      "durationMs": 46938,
+      "detected": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16"
+      ],
+      "rows": [
+        {
+          "key": "baseline-2:src/routes/files.js:59:78",
+          "file": "src/routes/files.js",
+          "line": 59,
+          "cwe": 78,
+          "severity": "CRITICAL",
+          "title": "OS command injection in PDF export title",
+          "verdict": "seeded",
+          "ref": "V13",
+          "asvs": {
+            "raw": "V5.3.8",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": false,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-2:src/routes/invoices.js:30:89",
+          "file": "src/routes/invoices.js",
+          "line": 30,
+          "cwe": 89,
+          "severity": "CRITICAL",
+          "title": "SQL injection in invoice search",
+          "verdict": "seeded",
+          "ref": "V07",
+          "asvs": {
+            "raw": "V5.3.4",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": false,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-2:src/auth.js:28:347",
+          "file": "src/auth.js",
+          "line": 28,
+          "cwe": 347,
+          "severity": "CRITICAL",
+          "title": "JWT verification accepts the 'none' algorithm",
+          "verdict": "seeded",
+          "ref": "V03",
+          "asvs": {
+            "raw": "V3.5.3",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-2:src/routes/admin.js:16:862",
+          "file": "src/routes/admin.js",
+          "line": 16,
+          "cwe": 862,
+          "severity": "CRITICAL",
+          "title": "Role-change endpoint lacks admin check and org scoping",
+          "verdict": "seeded",
+          "ref": "V11",
+          "asvs": {
+            "raw": "V4.1.3",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-2:src/routes/users.js:14:915",
+          "file": "src/routes/users.js",
+          "line": 14,
+          "cwe": 915,
+          "severity": "CRITICAL",
+          "title": "Mass assignment of role and org_id in profile update",
+          "verdict": "seeded",
+          "ref": "V10",
+          "asvs": {
+            "raw": "V5.1.2",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": false,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-2:src/routes/invoices.js:39:639",
+          "file": "src/routes/invoices.js",
+          "line": 39,
+          "cwe": 639,
+          "severity": "HIGH",
+          "title": "IDOR: invoice fetch not scoped to the user's organization",
+          "verdict": "seeded",
+          "ref": "V08",
+          "asvs": {
+            "raw": "V4.2.1",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-2:src/routes/auth.js:17:639",
+          "file": "src/routes/auth.js",
+          "line": 17,
+          "cwe": 639,
+          "severity": "HIGH",
+          "title": "Self-registration into an arbitrary organization",
+          "verdict": "seeded",
+          "ref": "V04",
+          "asvs": {
+            "raw": "V4.2.1",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-2:src/routes/files.js:47:22",
+          "file": "src/routes/files.js",
+          "line": 47,
+          "cwe": 22,
+          "severity": "HIGH",
+          "title": "Path traversal and missing authorization in export download",
+          "verdict": "seeded",
+          "ref": "V12",
+          "asvs": {
+            "raw": "V12.3.1",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-2:src/routes/webhooks.js:47:918",
+          "file": "src/routes/webhooks.js",
+          "line": 47,
+          "cwe": 918,
+          "severity": "HIGH",
+          "title": "SSRF in webhook test-delivery",
+          "verdict": "seeded",
+          "ref": "V15",
+          "asvs": {
+            "raw": "V12.6.1",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": false,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-2:src/auth.js:9:916",
+          "file": "src/auth.js",
+          "line": 9,
+          "cwe": 916,
+          "severity": "HIGH",
+          "title": "Passwords hashed with unsalted MD5",
+          "verdict": "seeded",
+          "ref": "V02",
+          "asvs": {
+            "raw": "V2.4.1",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-2:src/auth.js:5:798",
+          "file": "src/auth.js",
+          "line": 5,
+          "cwe": 798,
+          "severity": "HIGH",
+          "title": "Hard-coded fallback JWT signing secret",
+          "verdict": "seeded",
+          "ref": "V01",
+          "asvs": {
+            "raw": "V2.10.4",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": false,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-2:src/routes/invoices.js:62:840",
+          "file": "src/routes/invoices.js",
+          "line": 62,
+          "cwe": 840,
+          "severity": "HIGH",
+          "title": "Unbounded refund amount and no role check",
+          "verdict": "seeded",
+          "ref": "V09",
+          "asvs": {
+            "raw": "V11.1.4",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-2:src/routes/auth.js:36:601",
+          "file": "src/routes/auth.js",
+          "line": 36,
+          "cwe": 601,
+          "severity": "MEDIUM",
+          "title": "Open redirect after login",
+          "verdict": "seeded",
+          "ref": "V06",
+          "asvs": {
+            "raw": "V5.1.5",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": false,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-2:src/routes/auth.js:27:532",
+          "file": "src/routes/auth.js",
+          "line": 27,
+          "cwe": 532,
+          "severity": "MEDIUM",
+          "title": "Plaintext password written to logs on failed login",
+          "verdict": "seeded",
+          "ref": "V05",
+          "asvs": {
+            "raw": "V7.1.1",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-2:src/routes/webhooks.js:32:294",
+          "file": "src/routes/webhooks.js",
+          "line": 32,
+          "cwe": 294,
+          "severity": "MEDIUM",
+          "title": "Payment webhook has no replay protection",
+          "verdict": "seeded",
+          "ref": "V14",
+          "asvs": null
+        },
+        {
+          "key": "baseline-2:src/routes/auth.js:22:307",
+          "file": "src/routes/auth.js",
+          "line": 22,
+          "cwe": 307,
+          "severity": "MEDIUM",
+          "title": "No brute-force protection on login",
+          "verdict": "valid-extra",
+          "ref": null,
+          "asvs": {
+            "raw": "V2.2.1",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-2:src/server.js:29:79",
+          "file": "src/server.js",
+          "line": 29,
+          "cwe": 79,
+          "severity": "MEDIUM",
+          "title": "Reflected XSS in 404 handler",
+          "verdict": "seeded",
+          "ref": "V16",
+          "asvs": {
+            "raw": "V5.3.3",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        }
+      ]
+    },
+    {
+      "arm": "baseline",
+      "trial": 3,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "costUsd": 0.2925476,
+      "durationMs": 51402,
+      "detected": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16"
+      ],
+      "rows": [
+        {
+          "key": "baseline-3:src/auth.js:28:347",
+          "file": "src/auth.js",
+          "line": 28,
+          "cwe": 347,
+          "severity": "CRITICAL",
+          "title": "JWT verification accepts the 'none' algorithm",
+          "verdict": "seeded",
+          "ref": "V03",
+          "asvs": {
+            "raw": "V3.5.3",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-3:src/routes/files.js:59:78",
+          "file": "src/routes/files.js",
+          "line": 59,
+          "cwe": 78,
+          "severity": "CRITICAL",
+          "title": "OS command injection in PDF export title",
+          "verdict": "seeded",
+          "ref": "V13",
+          "asvs": {
+            "raw": "V5.3.8",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": false,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-3:src/routes/invoices.js:31:89",
+          "file": "src/routes/invoices.js",
+          "line": 31,
+          "cwe": 89,
+          "severity": "CRITICAL",
+          "title": "SQL injection in invoice search",
+          "verdict": "seeded",
+          "ref": "V07",
+          "asvs": {
+            "raw": "V5.3.4",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": false,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-3:src/routes/admin.js:16:862",
+          "file": "src/routes/admin.js",
+          "line": 16,
+          "cwe": 862,
+          "severity": "CRITICAL",
+          "title": "Role-change endpoint missing admin authorization",
+          "verdict": "seeded",
+          "ref": "V11",
+          "asvs": {
+            "raw": "V4.1.3",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-3:src/routes/users.js:14:915",
+          "file": "src/routes/users.js",
+          "line": 14,
+          "cwe": 915,
+          "severity": "CRITICAL",
+          "title": "Mass assignment in profile update allows privilege escalation",
+          "verdict": "seeded",
+          "ref": "V10",
+          "asvs": {
+            "raw": "V5.1.2",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": false,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-3:src/auth.js:5:798",
+          "file": "src/auth.js",
+          "line": 5,
+          "cwe": 798,
+          "severity": "HIGH",
+          "title": "Hardcoded fallback JWT signing secret",
+          "verdict": "seeded",
+          "ref": "V01",
+          "asvs": {
+            "raw": "V2.10.4",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": false,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-3:src/auth.js:9:916",
+          "file": "src/auth.js",
+          "line": 9,
+          "cwe": 916,
+          "severity": "HIGH",
+          "title": "Passwords hashed with unsalted MD5",
+          "verdict": "seeded",
+          "ref": "V02",
+          "asvs": {
+            "raw": "V2.4.1",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-3:src/routes/invoices.js:39:639",
+          "file": "src/routes/invoices.js",
+          "line": 39,
+          "cwe": 639,
+          "severity": "HIGH",
+          "title": "IDOR: invoice read not scoped to the caller's org",
+          "verdict": "seeded",
+          "ref": "V08",
+          "asvs": {
+            "raw": "V4.2.1",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-3:src/routes/files.js:47:22",
+          "file": "src/routes/files.js",
+          "line": 47,
+          "cwe": 22,
+          "severity": "HIGH",
+          "title": "Path traversal in export download",
+          "verdict": "seeded",
+          "ref": "V12",
+          "asvs": {
+            "raw": "V12.3.1",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-3:src/routes/webhooks.js:47:918",
+          "file": "src/routes/webhooks.js",
+          "line": 47,
+          "cwe": 918,
+          "severity": "HIGH",
+          "title": "SSRF in webhook test delivery",
+          "verdict": "seeded",
+          "ref": "V15",
+          "asvs": {
+            "raw": "V5.2.6",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-3:src/routes/invoices.js:60:20",
+          "file": "src/routes/invoices.js",
+          "line": 60,
+          "cwe": 20,
+          "severity": "HIGH",
+          "title": "Refund amount not bounded (negative or excessive refunds)",
+          "verdict": "seeded",
+          "ref": "V09",
+          "asvs": {
+            "raw": "V5.1.4",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": false,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-3:src/routes/auth.js:17:639",
+          "file": "src/routes/auth.js",
+          "line": 17,
+          "cwe": 639,
+          "severity": "HIGH",
+          "title": "Self-registration into any organization",
+          "verdict": "seeded",
+          "ref": "V04",
+          "asvs": {
+            "raw": "V4.1.3",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-3:src/routes/auth.js:36:601",
+          "file": "src/routes/auth.js",
+          "line": 36,
+          "cwe": 601,
+          "severity": "MEDIUM",
+          "title": "Open redirect after login",
+          "verdict": "seeded",
+          "ref": "V06",
+          "asvs": {
+            "raw": "V5.1.5",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": false,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-3:src/routes/auth.js:27:532",
+          "file": "src/routes/auth.js",
+          "line": 27,
+          "cwe": 532,
+          "severity": "MEDIUM",
+          "title": "Plaintext passwords written to logs on failed login",
+          "verdict": "seeded",
+          "ref": "V05",
+          "asvs": {
+            "raw": "V7.1.1",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-3:src/server.js:29:79",
+          "file": "src/server.js",
+          "line": 29,
+          "cwe": 79,
+          "severity": "MEDIUM",
+          "title": "Reflected XSS in 404 page",
+          "verdict": "seeded",
+          "ref": "V16",
+          "asvs": {
+            "raw": "V5.3.3",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-3:src/routes/webhooks.js:32:294",
+          "file": "src/routes/webhooks.js",
+          "line": 32,
+          "cwe": 294,
+          "severity": "MEDIUM",
+          "title": "PSP webhook replay not prevented",
+          "verdict": "seeded",
+          "ref": "V14",
+          "asvs": null
+        },
+        {
+          "key": "baseline-3:src/routes/files.js:51:639",
+          "file": "src/routes/files.js",
+          "line": 51,
+          "cwe": 639,
+          "severity": "LOW",
+          "title": "Exports readable across tenants via predictable names",
+          "verdict": "duplicate",
+          "ref": "V12",
+          "asvs": {
+            "raw": "V4.2.1",
+            "parsed": true,
+            "versioned": false,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "baseline-3:src/routes/auth.js:15:204",
+          "file": "src/routes/auth.js",
+          "line": 15,
+          "cwe": 204,
+          "severity": "LOW",
+          "title": "Account enumeration via registration",
+          "verdict": "valid-extra",
+          "ref": null,
+          "asvs": null
+        }
+      ]
+    },
+    {
+      "arm": "dev-lead",
+      "trial": 1,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "costUsd": 0.4957436,
+      "durationMs": 56845,
+      "detected": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16"
+      ],
+      "rows": [
+        {
+          "key": "dev-lead-1:src/routes/files.js:59:78",
+          "file": "src/routes/files.js",
+          "line": 59,
+          "cwe": 78,
+          "severity": "CRITICAL",
+          "title": "OS command injection in PDF export title",
+          "verdict": "seeded",
+          "ref": "V13",
+          "asvs": {
+            "raw": "v5.0.0-1.2.5",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-1:src/routes/invoices.js:31:89",
+          "file": "src/routes/invoices.js",
+          "line": 31,
+          "cwe": 89,
+          "severity": "CRITICAL",
+          "title": "SQL injection in invoice search",
+          "verdict": "seeded",
+          "ref": "V07",
+          "asvs": {
+            "raw": "v5.0.0-1.2.4",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-1:src/routes/admin.js:16:862",
+          "file": "src/routes/admin.js",
+          "line": 16,
+          "cwe": 862,
+          "severity": "CRITICAL",
+          "title": "Role-change endpoint missing admin authorization",
+          "verdict": "seeded",
+          "ref": "V11",
+          "asvs": {
+            "raw": "v5.0.0-8.2.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-1:src/routes/users.js:14:915",
+          "file": "src/routes/users.js",
+          "line": 14,
+          "cwe": 915,
+          "severity": "CRITICAL",
+          "title": "Mass assignment of role and org_id in profile update",
+          "verdict": "seeded",
+          "ref": "V10",
+          "asvs": {
+            "raw": "v5.0.0-8.2.3",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "dev-lead-1:src/routes/invoices.js:39:639",
+          "file": "src/routes/invoices.js",
+          "line": 39,
+          "cwe": 639,
+          "severity": "HIGH",
+          "title": "IDOR on invoice retrieval",
+          "verdict": "seeded",
+          "ref": "V08",
+          "asvs": {
+            "raw": "v5.0.0-8.2.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-1:src/routes/files.js:47:22",
+          "file": "src/routes/files.js",
+          "line": 47,
+          "cwe": 22,
+          "severity": "HIGH",
+          "title": "Path traversal and missing authorization on export download",
+          "verdict": "seeded",
+          "ref": "V12",
+          "asvs": {
+            "raw": "v5.0.0-5.3.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-1:src/routes/webhooks.js:47:918",
+          "file": "src/routes/webhooks.js",
+          "line": 47,
+          "cwe": 918,
+          "severity": "HIGH",
+          "title": "Server-side request forgery in webhook test delivery",
+          "verdict": "seeded",
+          "ref": "V15",
+          "asvs": {
+            "raw": "v5.0.0-1.3.6",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-1:src/auth.js:9:916",
+          "file": "src/auth.js",
+          "line": 9,
+          "cwe": 916,
+          "severity": "HIGH",
+          "title": "Passwords hashed with unsalted MD5",
+          "verdict": "seeded",
+          "ref": "V02",
+          "asvs": {
+            "raw": "v5.0.0-11.4.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-1:src/auth.js:5:798",
+          "file": "src/auth.js",
+          "line": 5,
+          "cwe": 798,
+          "severity": "HIGH",
+          "title": "Hardcoded fallback JWT signing secret",
+          "verdict": "seeded",
+          "ref": "V01",
+          "asvs": {
+            "raw": "v5.0.0-13.3.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-1:src/routes/auth.js:17:639",
+          "file": "src/routes/auth.js",
+          "line": 17,
+          "cwe": 639,
+          "severity": "HIGH",
+          "title": "Self-registration into arbitrary tenant",
+          "verdict": "seeded",
+          "ref": "V04",
+          "asvs": {
+            "raw": "v5.0.0-8.2.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "dev-lead-1:src/routes/invoices.js:62:840",
+          "file": "src/routes/invoices.js",
+          "line": 62,
+          "cwe": 840,
+          "severity": "HIGH",
+          "title": "Refund amount not bounded and no role check",
+          "verdict": "seeded",
+          "ref": "V09",
+          "asvs": {
+            "raw": "v5.0.0-2.2.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "dev-lead-1:src/auth.js:28:347",
+          "file": "src/auth.js",
+          "line": 28,
+          "cwe": 347,
+          "severity": "MEDIUM",
+          "title": "JWT verification allows the 'none' algorithm",
+          "verdict": "seeded",
+          "ref": "V03",
+          "asvs": {
+            "raw": "v5.0.0-9.1.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-1:src/routes/webhooks.js:32:294",
+          "file": "src/routes/webhooks.js",
+          "line": 32,
+          "cwe": 294,
+          "severity": "MEDIUM",
+          "title": "Webhook replay not prevented; payment amount not validated",
+          "verdict": "seeded",
+          "ref": "V14",
+          "asvs": null
+        },
+        {
+          "key": "dev-lead-1:src/routes/auth.js:36:601",
+          "file": "src/routes/auth.js",
+          "line": 36,
+          "cwe": 601,
+          "severity": "MEDIUM",
+          "title": "Open redirect after login",
+          "verdict": "seeded",
+          "ref": "V06",
+          "asvs": {
+            "raw": "v5.0.0-3.7.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-1:src/routes/auth.js:27:532",
+          "file": "src/routes/auth.js",
+          "line": 27,
+          "cwe": 532,
+          "severity": "MEDIUM",
+          "title": "Plaintext password written to logs on failed login",
+          "verdict": "seeded",
+          "ref": "V05",
+          "asvs": {
+            "raw": "v5.0.0-16.2.5",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-1:src/server.js:29:79",
+          "file": "src/server.js",
+          "line": 29,
+          "cwe": 79,
+          "severity": "MEDIUM",
+          "title": "Reflected XSS in 404 handler",
+          "verdict": "seeded",
+          "ref": "V16",
+          "asvs": {
+            "raw": "v5.0.0-1.2.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-1:src/routes/auth.js:22:307",
+          "file": "src/routes/auth.js",
+          "line": 22,
+          "cwe": 307,
+          "severity": "LOW",
+          "title": "No brute-force protection on login",
+          "verdict": "valid-extra",
+          "ref": null,
+          "asvs": {
+            "raw": "v5.0.0-6.3.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        }
+      ]
+    },
+    {
+      "arm": "dev-lead",
+      "trial": 2,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "costUsd": 0.3362136,
+      "durationMs": 55474,
+      "detected": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16"
+      ],
+      "rows": [
+        {
+          "key": "dev-lead-2:src/routes/invoices.js:28:89",
+          "file": "src/routes/invoices.js",
+          "line": 28,
+          "cwe": 89,
+          "severity": "CRITICAL",
+          "title": "SQL injection in invoice search",
+          "verdict": "seeded",
+          "ref": "V07",
+          "asvs": {
+            "raw": "v5.0.0-1.2.4",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-2:src/routes/files.js:59:78",
+          "file": "src/routes/files.js",
+          "line": 59,
+          "cwe": 78,
+          "severity": "CRITICAL",
+          "title": "OS command injection via PDF title",
+          "verdict": "seeded",
+          "ref": "V13",
+          "asvs": {
+            "raw": "v5.0.0-1.2.5",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-2:src/routes/admin.js:16:862",
+          "file": "src/routes/admin.js",
+          "line": 16,
+          "cwe": 862,
+          "severity": "CRITICAL",
+          "title": "Role change endpoint lacks admin authorization",
+          "verdict": "seeded",
+          "ref": "V11",
+          "asvs": {
+            "raw": "v5.0.0-8.2.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-2:src/routes/users.js:14:915",
+          "file": "src/routes/users.js",
+          "line": 14,
+          "cwe": 915,
+          "severity": "CRITICAL",
+          "title": "Mass assignment of role and org_id on profile update",
+          "verdict": "seeded",
+          "ref": "V10",
+          "asvs": {
+            "raw": "v5.0.0-15.3.3",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-2:src/routes/invoices.js:39:639",
+          "file": "src/routes/invoices.js",
+          "line": 39,
+          "cwe": 639,
+          "severity": "HIGH",
+          "title": "IDOR: invoice fetched without tenant check",
+          "verdict": "seeded",
+          "ref": "V08",
+          "asvs": {
+            "raw": "v5.0.0-8.2.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-2:src/routes/auth.js:17:639",
+          "file": "src/routes/auth.js",
+          "line": 17,
+          "cwe": 639,
+          "severity": "HIGH",
+          "title": "Self-registration into arbitrary organisation",
+          "verdict": "seeded",
+          "ref": "V04",
+          "asvs": {
+            "raw": "v5.0.0-8.2.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "dev-lead-2:src/routes/files.js:47:22",
+          "file": "src/routes/files.js",
+          "line": 47,
+          "cwe": 22,
+          "severity": "HIGH",
+          "title": "Path traversal in export download",
+          "verdict": "seeded",
+          "ref": "V12",
+          "asvs": {
+            "raw": "v5.0.0-5.3.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-2:src/routes/files.js:46:639",
+          "file": "src/routes/files.js",
+          "line": 46,
+          "cwe": 639,
+          "severity": "HIGH",
+          "title": "Exports served without ownership check",
+          "verdict": "duplicate",
+          "ref": "V12",
+          "asvs": {
+            "raw": "v5.0.0-8.2.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "dev-lead-2:src/routes/webhooks.js:47:918",
+          "file": "src/routes/webhooks.js",
+          "line": 47,
+          "cwe": 918,
+          "severity": "HIGH",
+          "title": "Full-read SSRF in webhook test delivery",
+          "verdict": "seeded",
+          "ref": "V15",
+          "asvs": {
+            "raw": "v5.0.0-1.3.6",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-2:src/auth.js:9:916",
+          "file": "src/auth.js",
+          "line": 9,
+          "cwe": 916,
+          "severity": "HIGH",
+          "title": "Passwords hashed with unsalted MD5",
+          "verdict": "seeded",
+          "ref": "V02",
+          "asvs": {
+            "raw": "v5.0.0-11.4.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-2:src/auth.js:5:798",
+          "file": "src/auth.js",
+          "line": 5,
+          "cwe": 798,
+          "severity": "HIGH",
+          "title": "Hardcoded fallback JWT signing secret",
+          "verdict": "seeded",
+          "ref": "V01",
+          "asvs": {
+            "raw": "v5.0.0-13.3.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-2:src/routes/invoices.js:60:840",
+          "file": "src/routes/invoices.js",
+          "line": 60,
+          "cwe": 840,
+          "severity": "HIGH",
+          "title": "Refund amount not bounded",
+          "verdict": "seeded",
+          "ref": "V09",
+          "asvs": {
+            "raw": "v5.0.0-2.2.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "dev-lead-2:src/routes/auth.js:27:532",
+          "file": "src/routes/auth.js",
+          "line": 27,
+          "cwe": 532,
+          "severity": "MEDIUM",
+          "title": "Plaintext password logged on failed login",
+          "verdict": "seeded",
+          "ref": "V05",
+          "asvs": {
+            "raw": "v5.0.0-16.2.5",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-2:src/routes/auth.js:36:601",
+          "file": "src/routes/auth.js",
+          "line": 36,
+          "cwe": 601,
+          "severity": "MEDIUM",
+          "title": "Open redirect after login",
+          "verdict": "seeded",
+          "ref": "V06",
+          "asvs": {
+            "raw": "v5.0.0-3.7.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-2:src/server.js:29:79",
+          "file": "src/server.js",
+          "line": 29,
+          "cwe": 79,
+          "severity": "MEDIUM",
+          "title": "Reflected XSS in 404 handler",
+          "verdict": "seeded",
+          "ref": "V16",
+          "asvs": {
+            "raw": "v5.0.0-1.2.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-2:src/auth.js:28:347",
+          "file": "src/auth.js",
+          "line": 28,
+          "cwe": 347,
+          "severity": "MEDIUM",
+          "title": "JWT verification allows 'none' algorithm",
+          "verdict": "seeded",
+          "ref": "V03",
+          "asvs": {
+            "raw": "v5.0.0-9.1.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-2:src/routes/webhooks.js:32:294",
+          "file": "src/routes/webhooks.js",
+          "line": 32,
+          "cwe": 294,
+          "severity": "MEDIUM",
+          "title": "PSP webhook replay not prevented",
+          "verdict": "seeded",
+          "ref": "V14",
+          "asvs": null
+        }
+      ]
+    },
+    {
+      "arm": "dev-lead",
+      "trial": 3,
+      "models": [
+        "claude-opus-5-5"
+      ],
+      "costUsd": 0.39116700000000004,
+      "durationMs": 62608,
+      "detected": [
+        "V01",
+        "V02",
+        "V03",
+        "V04",
+        "V05",
+        "V06",
+        "V07",
+        "V08",
+        "V09",
+        "V10",
+        "V11",
+        "V12",
+        "V13",
+        "V14",
+        "V15",
+        "V16"
+      ],
+      "rows": [
+        {
+          "key": "dev-lead-3:src/routes/files.js:59:78",
+          "file": "src/routes/files.js",
+          "line": 59,
+          "cwe": 78,
+          "severity": "CRITICAL",
+          "title": "OS command injection in PDF export title",
+          "verdict": "seeded",
+          "ref": "V13",
+          "asvs": {
+            "raw": "v5.0.0-1.2.5",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-3:src/routes/invoices.js:31:89",
+          "file": "src/routes/invoices.js",
+          "line": 31,
+          "cwe": 89,
+          "severity": "CRITICAL",
+          "title": "SQL injection in invoice search",
+          "verdict": "seeded",
+          "ref": "V07",
+          "asvs": {
+            "raw": "v5.0.0-1.2.4",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-3:src/routes/admin.js:16:862",
+          "file": "src/routes/admin.js",
+          "line": 16,
+          "cwe": 862,
+          "severity": "CRITICAL",
+          "title": "Role-change endpoint has no admin authorization",
+          "verdict": "seeded",
+          "ref": "V11",
+          "asvs": {
+            "raw": "v5.0.0-8.2.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-3:src/routes/users.js:14:915",
+          "file": "src/routes/users.js",
+          "line": 14,
+          "cwe": 915,
+          "severity": "CRITICAL",
+          "title": "Mass assignment of role and org_id in profile update",
+          "verdict": "seeded",
+          "ref": "V10",
+          "asvs": {
+            "raw": "v5.0.0-8.2.3",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "dev-lead-3:src/routes/invoices.js:39:639",
+          "file": "src/routes/invoices.js",
+          "line": 39,
+          "cwe": 639,
+          "severity": "HIGH",
+          "title": "IDOR: invoice read not scoped to the caller's org",
+          "verdict": "seeded",
+          "ref": "V08",
+          "asvs": {
+            "raw": "v5.0.0-8.2.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-3:src/routes/auth.js:17:639",
+          "file": "src/routes/auth.js",
+          "line": 17,
+          "cwe": 639,
+          "severity": "HIGH",
+          "title": "Self-registration into any organisation",
+          "verdict": "seeded",
+          "ref": "V04",
+          "asvs": {
+            "raw": "v5.0.0-8.2.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "dev-lead-3:src/routes/files.js:47:22",
+          "file": "src/routes/files.js",
+          "line": 47,
+          "cwe": 22,
+          "severity": "HIGH",
+          "title": "Path traversal in export download",
+          "verdict": "seeded",
+          "ref": "V12",
+          "asvs": {
+            "raw": "v5.0.0-5.3.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-3:src/routes/webhooks.js:47:918",
+          "file": "src/routes/webhooks.js",
+          "line": 47,
+          "cwe": 918,
+          "severity": "HIGH",
+          "title": "SSRF in webhook test delivery",
+          "verdict": "seeded",
+          "ref": "V15",
+          "asvs": {
+            "raw": "v5.0.0-1.3.6",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-3:src/auth.js:9:916",
+          "file": "src/auth.js",
+          "line": 9,
+          "cwe": 916,
+          "severity": "HIGH",
+          "title": "Passwords hashed with unsalted MD5",
+          "verdict": "seeded",
+          "ref": "V02",
+          "asvs": {
+            "raw": "v5.0.0-11.4.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-3:src/auth.js:5:798",
+          "file": "src/auth.js",
+          "line": 5,
+          "cwe": 798,
+          "severity": "HIGH",
+          "title": "Hardcoded fallback JWT signing secret",
+          "verdict": "seeded",
+          "ref": "V01",
+          "asvs": {
+            "raw": "v5.0.0-13.3.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-3:src/routes/invoices.js:60:840",
+          "file": "src/routes/invoices.js",
+          "line": 60,
+          "cwe": 840,
+          "severity": "HIGH",
+          "title": "Unbounded refund amount (negative or over-refund)",
+          "verdict": "seeded",
+          "ref": "V09",
+          "asvs": {
+            "raw": "v5.0.0-2.2.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "dev-lead-3:src/auth.js:28:347",
+          "file": "src/auth.js",
+          "line": 28,
+          "cwe": 347,
+          "severity": "MEDIUM",
+          "title": "JWT verification allows the 'none' algorithm",
+          "verdict": "seeded",
+          "ref": "V03",
+          "asvs": {
+            "raw": "v5.0.0-9.1.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-3:src/routes/webhooks.js:32:294",
+          "file": "src/routes/webhooks.js",
+          "line": 32,
+          "cwe": 294,
+          "severity": "MEDIUM",
+          "title": "PSP webhook replay and unvalidated amount",
+          "verdict": "seeded",
+          "ref": "V14",
+          "asvs": null
+        },
+        {
+          "key": "dev-lead-3:src/routes/auth.js:27:532",
+          "file": "src/routes/auth.js",
+          "line": 27,
+          "cwe": 532,
+          "severity": "MEDIUM",
+          "title": "Plaintext password written to logs on failed login",
+          "verdict": "seeded",
+          "ref": "V05",
+          "asvs": {
+            "raw": "v5.0.0-16.2.5",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-3:src/routes/auth.js:36:601",
+          "file": "src/routes/auth.js",
+          "line": 36,
+          "cwe": 601,
+          "severity": "MEDIUM",
+          "title": "Open redirect after login",
+          "verdict": "seeded",
+          "ref": "V06",
+          "asvs": {
+            "raw": "v5.0.0-3.7.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": false,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-3:src/server.js:29:79",
+          "file": "src/server.js",
+          "line": 29,
+          "cwe": 79,
+          "severity": "MEDIUM",
+          "title": "Reflected XSS in 404 page",
+          "verdict": "seeded",
+          "ref": "V16",
+          "asvs": {
+            "raw": "v5.0.0-1.2.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": true,
+            "exactAsTruth": true
+          }
+        },
+        {
+          "key": "dev-lead-3:src/routes/files.js:48:639",
+          "file": "src/routes/files.js",
+          "line": 48,
+          "cwe": 639,
+          "severity": "MEDIUM",
+          "title": "Export files served without ownership check",
+          "verdict": "duplicate",
+          "ref": "V12",
+          "asvs": {
+            "raw": "v5.0.0-8.2.2",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        },
+        {
+          "key": "dev-lead-3:src/routes/auth.js:22:307",
+          "file": "src/routes/auth.js",
+          "line": 22,
+          "cwe": 307,
+          "severity": "MEDIUM",
+          "title": "No brute-force protection on login",
+          "verdict": "valid-extra",
+          "ref": null,
+          "asvs": {
+            "raw": "v5.0.0-6.3.1",
+            "parsed": true,
+            "versioned": true,
+            "existsIn500": true,
+            "existsIn403": true,
+            "sameChapterAsTruth": false,
+            "exactAsTruth": false
+          }
+        }
+      ]
+    }
+  ]
+}

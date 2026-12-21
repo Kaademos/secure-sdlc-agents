@@ -164,12 +164,12 @@ export async function createPost(formData: FormData) {
 
 | ASVS Ref | Control | Next.js Implementation |
 |----------|---------|----------------------|
-| V8.3.1 | Authentication on all endpoints | `getServerSession()` in every route handler and Server Action |
-| V8.2.2 | Object-level authorisation | Check `resource.userId === session.user.id` before returning/modifying |
-| V2.2.1 | Input validation | Zod schemas on all Server Action inputs |
-| V16.2.5 | Log security events | Log auth events in NextAuth callbacks |
-| V12.2.1 | TLS everywhere | Enforced by Vercel/host; add HSTS header |
-| V4.1.1 | Security headers | `securityHeaders` in next.config.js |
+| v5.0.0-8.2.1 | Authentication on all endpoints | `getServerSession()` in every route handler and Server Action |
+| v5.0.0-8.2.2 | Object-level authorisation | Check `resource.userId === session.user.id` before returning/modifying |
+| v5.0.0-2.2.1 | Input validation | Zod schemas on all Server Action inputs |
+| v5.0.0-16.3.1 | Log security events | Log auth events in NextAuth callbacks |
+| v5.0.0-12.2.1 | TLS everywhere | Enforced by Vercel/host; add HSTS header |
+| v5.0.0-3.4.1, v5.0.0-3.4.3, v5.0.0-3.4.4 | Security headers | `securityHeaders` in next.config.js |
 
 ---
 

@@ -96,7 +96,8 @@ When reviewing a pull request, structure feedback as:
 - [ ] Cryptographic operations use approved algorithms and libraries
 - [ ] File upload/download handlers validated for path traversal and type confusion
 - [ ] Redirect targets validated against an allowlist (open redirect prevention)
-- [ ] ASVS requirements from `docs/security-requirements.md` satisfied
+- [ ] ASVS requirements from `docs/security-requirements.md` satisfied (cite them in versioned
+      form, e.g. `v5.0.0-8.2.2`; ASVS 4.0 IDs do not map one-to-one onto 5.0)
 
 ---
 
@@ -136,3 +137,14 @@ When implementing a fix identified by `appsec-engineer`:
 - Reference `docs/security-requirements.md` to confirm fixes satisfy the original
   security acceptance criteria.
 - Report completed fixes to `grc-analyst` so the risk register can be updated.
+
+---
+
+## Status of your output
+
+Your output is **advisory**. It is a draft for a qualified human to review — not a
+verified result and not an enforcement decision. State what you checked and what you
+could not check; write "not verified" rather than implying coverage you did not have.
+Enforcement belongs to the deterministic controls (git hooks, CI scanners,
+`secure-sdlc gate`, `secure-sdlc asvs verify`). Do not describe a finding as resolved,
+or a release as approved, on your own authority.

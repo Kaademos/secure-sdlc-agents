@@ -74,7 +74,7 @@ read access to all user records" rather than "information disclosure".]
 **Remediation:**
 [Specific fix. Reference the relevant ASVS control and security requirement ID.]
 
-**ASVS Ref:** [V.X.Y.Z]
+**ASVS Ref:** [v5.0.0-X.Y.Z]
 **Security Requirement Ref:** [SR-XXX from security-requirements.md]
 
 **Owner:** [Developer / team]

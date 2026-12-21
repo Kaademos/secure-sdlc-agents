@@ -56,13 +56,26 @@ Apply security thinking at every step. Do not wait to be asked.
 | Reviewing a PR or code diff | `sdlc_review_pr` |
 | Writing/reviewing Terraform, K8s, Helm | `sdlc_review_infra` |
 | SAST tool produced findings | `sdlc_triage_sast` |
-| About to deploy / release | `sdlc_release_gate` |
+| About to deploy / release | Run `secure-sdlc gate <version>` (enforced), then `sdlc_release_gate` to draft the sign-off |
 | Building AI/LLM features | `sdlc_ai_security_review` |
 | Quick security question | `sdlc_security_champion` |
 
 ---
 
-## Severity gate (blocks progression):
+## Advisory vs enforced
+
+What you and the `sdlc_*` tools produce is **advisory**: a draft for a human to review. It
+never decides a gate. Blocking is done only by deterministic checks that call no model —
+the git hooks, the CI workflow, `secure-sdlc gate` and `secure-sdlc asvs verify`. Run them
+and quote their result; never report a gate as passed on your own judgement. Say what you
+could not verify.
+
+Cite OWASP ASVS **5.0.0** in versioned form (`v5.0.0-8.2.2`). ASVS 4.0 IDs are not valid —
+the chapters were renumbered. Leave a mapping out rather than guess an ID.
+
+---
+
+## Severity policy:
 
 - **CRITICAL** → stop, do not proceed, must be fixed
 - **HIGH** → flag prominently, must be resolved or formally accepted before release

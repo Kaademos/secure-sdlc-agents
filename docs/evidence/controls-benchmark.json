@@ -1,0 +1,92 @@
+{
+  "secrets": {
+    "control": "hooks/pre-commit — secret detection",
+    "cases": 46,
+    "secrets": 26,
+    "benign": 20,
+    "detected": 18,
+    "missed": [
+      "Stripe restricted live key",
+      "unquoted password in YAML",
+      "Slack bot token",
+      "Google API key",
+      "npm automation token",
+      "hard-coded JWT",
+      "JSON \"secret\": \"…\" with a colon",
+      "Azure storage connection string"
+    ],
+    "falsePositives": [
+      "Bearer placeholder word in API docs",
+      "connection string with placeholder words in a README",
+      "UI label assigned to a property named password",
+      "token variable holding a header NAME"
+    ],
+    "detectionRatePct": 69.2,
+    "falsePositiveRatePct": 20
+  },
+  "findings": {
+    "control": "secure-sdlc gate — open CRITICAL/HIGH finding detection",
+    "cases": 30,
+    "current": {
+      "labels": 60,
+      "openLabels": 18,
+      "closedLabels": 42,
+      "detected": 16,
+      "missed": 2,
+      "falseAlarms": 1,
+      "detectionRatePct": 88.9,
+      "falsePositiveRatePct": 2.4,
+      "wrong": [
+        "false alarm (CRITICAL): severity legend in prose (policy text, not a finding)",
+        "MISSED (CRITICAL): severity expressed only as a CVSS score (9.8), status open",
+        "MISSED (CRITICAL): severity abbreviated: 'Sev: P0 / Crit', status open"
+      ]
+    },
+    "legacy_pre_1_4_0": {
+      "labels": 60,
+      "openLabels": 18,
+      "closedLabels": 42,
+      "detected": 15,
+      "missed": 3,
+      "falseAlarms": 17,
+      "detectionRatePct": 83.3,
+      "falsePositiveRatePct": 40.5,
+      "wrong": [
+        "false alarm (CRITICAL): summary table with zero counts, no findings",
+        "false alarm (HIGH): summary table with zero counts, no findings",
+        "false alarm (CRITICAL): summary table with blank count cells",
+        "false alarm (HIGH): summary table with blank count cells",
+        "false alarm (CRITICAL): gate status lines reporting zero outstanding",
+        "false alarm (HIGH): gate status lines reporting zero outstanding",
+        "false alarm (CRITICAL): one CRITICAL finding block, status Resolved",
+        "false alarm (HIGH): one HIGH finding block, status False Positive",
+        "false alarm (HIGH): one HIGH finding block, status Accepted Risk",
+        "false alarm (CRITICAL): resolved CRITICAL block whose description repeats the word CRITICAL",
+        "false alarm (CRITICAL): severity legend in prose (policy text, not a finding)",
+        "false alarm (HIGH): severity legend in prose (policy text, not a finding)",
+        "false alarm (CRITICAL): prose: no critical or high issues were identified",
+        "false alarm (HIGH): mixed-case prose: 'high' used as an ordinary adjective",
+        "MISSED (CRITICAL): tracking row: one line, 'CRITICAL … unmitigated'",
+        "false alarm (HIGH): gate status line reporting two CRITICAL confirmed",
+        "false alarm (CRITICAL): resolved CRITICAL block followed by an open HIGH block",
+        "false alarm (HIGH): summary counts say 1 CRITICAL outstanding, but no finding block follows",
+        "MISSED (CRITICAL): severity expressed only as a CVSS score (9.8), status open",
+        "MISSED (CRITICAL): severity abbreviated: 'Sev: P0 / Crit', status open"
+      ]
+    }
+  },
+  "asvs": {
+    "control": "secure-sdlc asvs verify — reference existence",
+    "asvsVersion": "5.0.0",
+    "requirements": 345,
+    "validReferencesResolved": 345,
+    "validReferencesResolvedPct": 100,
+    "staleV403Ids": 286,
+    "staleUnversionedCaught": 135,
+    "staleUnversionedCaughtPct": 47.2,
+    "staleUnversionedPassedSilently": 151,
+    "staleUnversionedPassedSilentlyPct": 52.8,
+    "staleVersionedCaught": 286,
+    "staleVersionedCaughtPct": 100
+  }
+}

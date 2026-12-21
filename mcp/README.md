@@ -1,6 +1,14 @@
 # Secure SDLC — MCP Server
 
-This MCP server exposes the full Secure SDLC agent team as structured tools, compatible with **any MCP-compliant AI coding tool**:
+This MCP server exposes the Secure SDLC agent prompts as structured tools, compatible with **any MCP-compliant AI coding tool**.
+
+**Everything it returns is advisory.** Each tool hands your AI assistant a prompt and a
+template; what the assistant then writes is AI-generated and needs human review. The server
+calls no model itself and enforces nothing. The enforced checks are in the CLI —
+`secure-sdlc gate`, `secure-sdlc asvs verify` — and the git hooks and CI workflow. See
+[advisory and enforced](../docs/advisory-vs-enforced.md).
+
+Compatible hosts:
 
 - **Cursor** (via MCP settings JSON)
 - **Claude Code** (via `claude mcp add`)
@@ -15,12 +23,12 @@ This MCP server exposes the full Secure SDLC agent team as structured tools, com
 
 | Tool | What it does |
 |---|---|
-| `sdlc_plan_feature` | ASVS requirements + risk register for a new feature |
+| `sdlc_plan_feature` | ASVS 5.0.0 requirements + risk register for a new feature |
 | `sdlc_threat_model` | STRIDE (+ LINDDUN) threat model against your architecture |
 | `sdlc_review_pr` | Security review a PR — dev-lead + appsec-engineer |
 | `sdlc_review_infra` | IaC security review (Terraform, Helm, K8s, etc.) |
 | `sdlc_triage_sast` | Triage SAST findings from any tool |
-| `sdlc_release_gate` | Pre-release go/no-go security gate |
+| `sdlc_release_gate` | Draft the release sign-off and a go/no-go recommendation — not the enforced gate (`secure-sdlc gate`) |
 | `sdlc_check_compliance` | Map controls to SOC 2, ISO 27001, GDPR, PCI DSS, etc. |
 | `sdlc_init_project` | Scaffold a new project with Secure SDLC structure |
 | `sdlc_security_champion` | Quick security Q&A and lightweight code review |

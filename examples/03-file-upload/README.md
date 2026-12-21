@@ -37,16 +37,16 @@ claude --agent product-manager \
 
 | ID | Requirement | ASVS Ref | Priority |
 |----|-------------|----------|----------|
-| SR-001 | File type validated by content inspection (magic bytes), not only MIME type or extension | V5.2.1 | MUST |
-| SR-002 | Accepted formats: JPEG, PNG, WebP only. All others rejected with 400 | V5.2.3 | MUST |
-| SR-003 | Maximum file size enforced server-side at 5MB; client-side limit is UX only | V5.2.4 | MUST |
-| SR-004 | Uploaded files stored with a random, non-guessable filename — never the original name | V5.3.2 | MUST |
-| SR-005 | Files stored in a private S3 bucket; served via pre-signed URLs or CloudFront with signed cookies | V5.3.2 | MUST |
-| SR-006 | Uploaded files served from a separate domain or subdomain to prevent same-origin attacks | V5.4.1 | MUST |
-| SR-007 | Malware scanning performed before file is made accessible to other users | V5.2.2 | MUST |
-| SR-008 | Image files re-encoded server-side before storage to strip embedded metadata and payloads | V5.2.1 | SHOULD |
-| SR-009 | Upload rate limiting: max 10 uploads per user per hour | V2.4.1 | MUST |
-| SR-010 | Audit log: file upload events logged with user ID (hashed), file hash, timestamp, outcome | V16.3.1 | MUST |
+| SR-001 | File type validated by content inspection (magic bytes), not only MIME type or extension | v5.0.0-5.2.2 | MUST |
+| SR-002 | Accepted formats: JPEG, PNG, WebP only. All others rejected with 400 | v5.0.0-5.2.2 | MUST |
+| SR-003 | Maximum file size enforced server-side at 5MB; client-side limit is UX only | v5.0.0-5.2.1 | MUST |
+| SR-004 | Uploaded files stored with a random, non-guessable filename — never the original name | v5.0.0-5.3.2 | MUST |
+| SR-005 | Files stored in a private S3 bucket; served via pre-signed URLs or CloudFront with signed cookies | v5.0.0-8.2.2 | MUST |
+| SR-006 | Uploaded files served from a separate domain or subdomain to prevent same-origin attacks | v5.0.0-3.2.1 | MUST |
+| SR-007 | Malware scanning performed before file is made accessible to other users | v5.0.0-5.4.3 | MUST |
+| SR-008 | Image files re-encoded server-side before storage to strip embedded metadata and payloads | v5.0.0-14.2.8 | SHOULD |
+| SR-009 | Upload rate limiting: max 10 uploads per user per hour | v5.0.0-2.4.1 | MUST |
+| SR-010 | Audit log: file upload events logged with user ID (hashed), file hash, timestamp, outcome | v5.0.0-16.3.3 | MUST |
 
 **Product-manager note:** SR-007 (malware scanning) and SR-008 (re-encoding) flagged as
 dependencies — if not in place at launch, CRITICAL risk. Escalated to `appsec-engineer`

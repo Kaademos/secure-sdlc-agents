@@ -11,7 +11,7 @@ export function printBanner() {
  ╚══════╝╚══════╝ ╚═════╝ ╚═════╝ ╚═╝  ╚═╝╚══════╝
 `)
   );
-  console.log(chalk.dim(" SDLC Agents — Security at every step of the build\n"));
+  console.log(chalk.dim(" SDLC — developer-first security workflows for AI-assisted development\n"));
 }
 
 export function printPhase(phase, description) {

@@ -1,71 +1,237 @@
+<!-- asvs-verify: off -->
+<!-- (this page quotes invalid ASVS references on purpose, in the demo output) -->
 [![CircleCI](https://dl.circleci.com/status-badge/img/gh/Kaademos/secure-sdlc-agents/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/Kaademos/secure-sdlc-agents/tree/main)
 [![npm version](https://img.shields.io/npm/v/@kaademos/secure-sdlc?logo=npm)](https://www.npmjs.com/package/@kaademos/secure-sdlc)
 [![node](https://img.shields.io/node/v/@kaademos/secure-sdlc)](https://nodejs.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
-![OWASP ASVS](https://img.shields.io/badge/OWASP-ASVS%205.0-orange)
+![OWASP ASVS](https://img.shields.io/badge/OWASP-ASVS%205.0.0-orange)
 ![Works With](https://img.shields.io/badge/Works%20With-Claude%20%7C%20Cursor%20%7C%20Windsurf%20%7C%20Warp-brightgreen)
 
 # Secure SDLC Agents
 
-**8 AI security specialists. Invoked at the exact phase where each vulnerability would have been caught.**
+**Developer-first security workflows for AI-assisted software development.**
+Translate security requirements into practical guardrails, reviewable evidence and
+repeatable verification.
 
-Requirements → threat modelling → code review → IaC → compliance → release gate.  
+This project has two halves, and it keeps them apart on purpose:
 
-Works in Claude Code, Cursor, Windsurf, Warp, and any MCP-compatible tool.
+- **Advisory — AI agents.** Eight specialist prompts (requirements, threat modelling, code
+  and IaC review, compliance, release sign-off) that draft security artefacts for a person
+  to review. Their output is a starting point. It can be wrong.
+- **Enforced — deterministic checks.** Git hooks, a CI workflow, a release gate and an
+  OWASP ASVS 5.0.0 reference verifier. They call no model, need no API key, give the same
+  answer on every run, and are the only things here that block anything.
 
----
+AI-generated guidance complements human security expertise and deterministic controls. It
+does not replace either, and nothing in this repository is built on the assumption that it
+could.
 
-## The 4-Minute Problem
-
-You asked Claude Code to build a file upload feature. It wrote working code in 4 minutes.
-
-It missed:
-
-| Vulnerability | Severity | Which agent catches it |
-|---|---|---|
-| SVG file with embedded `<script>` stored and served without sanitisation | **CRITICAL** | `appsec-engineer` — MIME type validation, output encoding |
-| No file size limit or type allowlist | **HIGH** | `appsec-engineer` — input validation, magic byte checks |
-| S3 bucket provisioned with `public-read` ACL | **CRITICAL** | `cloud-platform-engineer` — IaC security review |
-| No rate limiting on the upload endpoint | **HIGH** | `appsec-engineer` — anti-automation controls |
-| Upload URL in API response leaks internal bucket path | **MEDIUM** | `dev-lead` — information disclosure review |
-
-Every one of these has appeared in real breach post-mortems. AI agents optimise for *working code*, not *secure code*. This project embeds the specialists that close that gap — at the exact phase where each issue would have been caught.
+```bash
+npx @kaademos/secure-sdlc@latest demo     # two minutes, local, no API key
+```
 
 ---
 
-## What you get
+## Two-minute demo
 
-| What | Why it matters |
+`secure-sdlc demo` runs the enforced checks against **Ledgerly**, a small invoicing API
+with 16 seeded vulnerabilities that ships in [`examples/demo-app/`](examples/demo-app/).
+No model, no network, no account — the output is the same on every machine:
+
+```text
+2. A developer commits a live payment key                         ENFORCED
+   │   ✗ CRITICAL SECRET DETECTED — pattern: sk_live_[A-Za-z0-9]{24,}...
+   → Commit rejected by the pre-commit hook. The key never entered history.
+
+3. A requirements draft cites ASVS controls that do not exist     ENFORCED
+   ✗ docs/security-requirements.md:31  v5.0.0-8.9.9  — no such requirement in ASVS 5.0.0
+   ✗ docs/security-requirements.md:35  v4.0.3-2.4.1  — ASVS 4.0.3 IDs are not valid in 5.0.0
+   → FAIL. Both bad references caught before anyone relied on them.
+
+4. Someone tries to release it (secure-sdlc gate v0.1.0)          ENFORCED
+   ✓ 62 ASVS reference(s) resolve against ASVS 5.0.0
+   ✗ OPEN CRITICAL: 6 possible open CRITICAL finding(s) in docs/sast-findings.md
+   → NO-GO. The evidence is complete, and it records open CRITICAL findings.
+
+5. Where the AI agents fit                                        ADVISORY
+```
+
+The run takes a few seconds; reading it takes about two minutes. Step 5 tells you how to
+point an agent at the same app yourself.
+
+## Five-minute onboarding
+
+```bash
+cd your-project
+npx @kaademos/secure-sdlc@latest init            # docs templates, agents, hooks, CI workflow, config
+claude --agent product-manager "Define security requirements for <your feature>"   # advisory draft
+npx @kaademos/secure-sdlc@latest asvs verify docs/   # enforced: every ASVS reference is real
+npx @kaademos/secure-sdlc@latest status              # where you are; what the gate still needs
+```
+
+The only step that takes more than a second is the agent run. Step-by-step, with what to
+expect at each point and what to do when it goes wrong: **[docs/quickstart.md](docs/quickstart.md)**.
+
+| To evaluate it you need | |
 |---|---|
-| **8 specialist agents** | AppSec, Product Manager, GRC Analyst, Cloud/Platform, Dev Lead, Release Manager, Security Champion, AI Security Engineer |
-| **MCP server** | Works in Cursor, Windsurf, Zed, Continue, and any MCP-compatible tool |
-| **CLI tool** (`secure-sdlc`) | Zero-friction setup, kickoff wizard, status dashboard, release gate |
-| **Cursor rules** | Automatic security context in every Cursor session |
-| **GitHub Actions workflow** | Artefact gate, secret scan, SAST (CodeQL), IaC scan (Checkov), dependency audit |
-| **Git hooks** | Pre-commit secret detection, security anti-pattern checks |
-| **Warp workflows** | Pre-built Warp automation for every SDLC phase |
-| **Stack profiles** | Deep, framework-specific guidance for Next.js, FastAPI, Django, Express, Rails |
-| **Document templates** | 8 fully structured templates for every phase artefact |
-| **Worked examples** | 3 complete feature walkthroughs (auth, REST API, file upload) |
+| One command to install | `npx @kaademos/secure-sdlc@latest init` (Node.js 18+) |
+| A cloud account | No |
+| An AI API key | Not for the enforced checks. The agents run inside the AI tool you already use (Claude Code, Cursor, …) on its own account |
+| Network access | Not after install; checks run locally. Suitable for private codebases |
+| CI integration | GitHub Actions workflow, copied by `init` |
+| Machine-readable output | `secure-sdlc gate --json`, `secure-sdlc asvs verify --json`; SARIF from CodeQL and Checkov in the workflow |
+| Versioned releases | npm, SemVer, [CHANGELOG](CHANGELOG.md) |
 
 ---
+
+## Advisory and enforced: which is which
+
+| | Advisory | Enforced |
+|---|---|---|
+| What | The 8 agents, the MCP `sdlc_*` tools, the Cursor rules | `pre-commit` and `pre-push` hooks, the CI workflow, `secure-sdlc gate`, `secure-sdlc asvs verify` |
+| Produced by | A language model following a prompt | Plain code and standard scanners (Gitleaks, CodeQL, Checkov, `npm audit`) |
+| Same answer every run | No | Yes |
+| Can block a commit, merge or release | **No** | **Yes** |
+| Can be wrong by | Missing things, inventing things, citing the wrong control | Missing what its rules do not cover; false alarms |
+| What it is for | Drafting evidence faster and more consistently, for review | Refusing to proceed when evidence is missing, invalid, or records an open blocker |
+| Who is accountable | The human who reviews and signs | The human who reviews and signs |
+
+The enforced checks verify that evidence **exists, is filled in, cites real requirements
+and records no open blocker**. They do not verify that the evidence is **correct** — that a
+threat model found the real threats, or that a finding marked "Resolved" was fixed. That
+judgement stays with a qualified person. Full breakdown, including how each control can be
+bypassed: **[docs/advisory-vs-enforced.md](docs/advisory-vs-enforced.md)**.
+
+---
+
+## Evidence
+
+Every number below is reproducible from this repository, and the test suite fails if a
+committed result drifts from the code. Method, raw outputs and caveats:
+**[docs/evidence/](docs/evidence/README.md)**.
+
+### Agents compared with an unconfigured coding agent
+
+Same review prompt, same model, same demo app, three runs each: an unconfigured agent, and
+the `dev-lead` and `appsec-engineer` agents in a project set up by `secure-sdlc init`.
+
+| | Unconfigured agent | `dev-lead` | `appsec-engineer` |
+|---|---|---|---|
+| Seeded vulnerabilities found (of 16), each run | 16, 16, 16 | 16, 16, 16 | 16, 16, 16 |
+| Safe look-alikes wrongly flagged (of 10 per run) | 0 | 0 | 0 |
+| ASVS references that state a version | 0 of 49 | 49 of 49 | 36 of 36 |
+| ASVS references pointing at the right ASVS 5.0.0 chapter | 0 of 45 | 43 of 45 | 33 of 34 |
+
+**Configuring the agents did not improve vulnerability detection on this app.** A current
+model, simply asked to review 450 lines of code, found everything we seeded and flagged
+nothing that was safe. The benchmark is saturated, so it cannot show a detection benefit —
+and we do not claim one.
+
+What configuration changed is **traceability**. The unconfigured agent cited ASVS 4.0-era
+IDs with no version: 0 of 45 pointed at the right ASVS 5.0.0 chapter, yet two-thirds of
+them are also valid 5.0.0 IDs for some unrelated requirement, so they *look* fine. The
+configured agents cited versioned 5.0.0 requirements, 76 of 79 in the right chapter, and
+left the field empty when unsure. That is the difference between evidence a reviewer can
+check and evidence that only resembles it.
+
+### Enforced controls: detection and false-positive rates
+
+Measured on small, hand-labelled sample sets in [`bench/controls/`](bench/controls/). They
+show where each control works and where it does not; they are not a forecast for your code.
+
+| Control | Detected | False positives | Samples |
+|---|---|---|---|
+| `pre-commit` hook, secret detection | 18 of 26 synthetic secrets (69.2%) | 4 of 20 benign look-alikes (20%) | 46 |
+| Release gate, open CRITICAL/HIGH detection | 16 of 18 open findings (88.9%) | 1 of 42 clean/closed (2.4%) | 60 labels |
+| ASVS check, invalid ID in a versioned reference | 286 of 286 stale 4.0.3 IDs (100%) | 0 of 345 valid IDs | 631 |
+| ASVS check, stale 4.0.3 ID written **without** a version | 135 of 286 — **151 of 286 pass silently** | — | 286 |
+
+Measuring is how the first two rows got their current values: before this release the hook
+blocked 9 of 26 (private-key headers never matched at all, because of a regex bug) and the
+gate raised a false alarm on 17 of 42 clean samples, including the summary table of every
+correctly filled report. Both are fixed; the old numbers are kept in the evidence page.
+
+The hook is a fast first line, not a secret scanner — which is why the CI workflow also
+runs Gitleaks.
+
+---
+
+## OWASP ASVS 5.0.0
+
+Requirements are anchored to **OWASP ASVS 5.0.0** (released May 2025). ASVS 5.0 renumbered
+every chapter, so an ID means nothing without its version: authentication was `V2` in 4.0
+and is `V6` in 5.0. This project therefore:
+
+- writes every reference in the versioned form the standard recommends —
+  `v5.0.0-<chapter>.<section>.<requirement>`, e.g. `v5.0.0-8.2.2`;
+- bundles the official 5.0.0 requirement list (345 requirements, CC BY-SA 4.0, unmodified);
+- checks references against it, deterministically:
+
+```bash
+secure-sdlc asvs verify docs/ --strict    # exit 1 on an invented, stale or unversioned reference
+secure-sdlc asvs show v5.0.0-8.2.2        # print the official requirement text
+```
+
+`verify` prints the official text beside each reference, because a check can prove that a
+requirement *exists* but only a reader can tell whether it is the *right* one. Details and
+the reference grammar: **[docs/asvs.md](docs/asvs.md)**.
+
+---
+
+## Limitations
+
+Read **[docs/limitations.md](docs/limitations.md)** before relying on any of this. In short:
+
+- **The agents can be wrong, and nothing stops them being wrong.** They miss issues, and
+  they state mistaken things confidently. Their output needs review by someone qualified.
+- **Our own benchmark cannot show that the agents find more vulnerabilities** than an
+  unconfigured model. It is one small app, one model, three runs, and every arm scored 100%.
+- **The gate checks that evidence exists, not that it is true.** A document that says
+  "Resolved" passes whether or not anything was fixed. A finding nobody wrote down is
+  invisible to it.
+- **The pre-commit hook misses about a third of our secret samples** and blocks one in five
+  benign look-alikes. Git hooks are also trivially skipped with `--no-verify`; only the CI
+  checks are enforcement in any strict sense, and only if branch protection requires them.
+- **A valid ASVS reference is not a correct one.** From 1.2.0 until this release, 40 of
+  this repository's own 110 ASVS references existed in 5.0.0 but pointed at the wrong
+  requirement. An existence check passes every one of them.
+- **Not covered at all:** runtime protection, dynamic testing, dependency reachability,
+  business-logic testing of a running system, or anything about your production environment.
+
+This is not a substitute for an AppSec engineer, a GRC practitioner or a penetration test.
+If guidance in an agent file is wrong or out of date, please
+[open an issue](.github/ISSUE_TEMPLATE/guidance-correction.md).
+
+---
+
+## What is in the box
+
+| What | Kind | Notes |
+|---|---|---|
+| **8 specialist agents** | Advisory | AppSec, Product Manager, GRC Analyst, Cloud/Platform, Dev Lead, Release Manager, Security Champion, AI Security Engineer |
+| **MCP server** | Advisory | The same prompts as `sdlc_*` tools for Cursor, Windsurf, Zed, Continue and other MCP hosts |
+| **Cursor rules** | Advisory | Security context in Cursor sessions |
+| **CLI** (`secure-sdlc`) | Enforced | `init`, `status`, `gate`, `asvs verify`, `demo`; plus `kickoff` and `review`, which only print prompts |
+| **Git hooks** | Enforced | `pre-commit` secret patterns; `pre-push` artefact check on protected branches |
+| **GitHub Actions workflow** | Enforced | Artefact gate, ASVS reference check, Gitleaks, CodeQL, Checkov, dependency audit, release gate |
+| **Stack profiles** | Reference | Next.js, FastAPI, Django, Express, Rails, Go, Spring Boot |
+| **Document templates** | Reference | 8 templates, one per phase artefact |
+| **Worked examples** | Reference | 5 feature walkthroughs and the Ledgerly demo app |
 
 ## Agents
 
-| Agent | Role | When to invoke |
+All advisory. Each one drafts a document or a review for a person to check.
+
+| Agent | Drafts | When to invoke |
 |---|---|---|
-| [`product-manager`](.claude/agents/product-manager.md) | ASVS-mapped security requirements | Start of every feature |
-| [`appsec-engineer`](.claude/agents/appsec-engineer.md) | Threat modelling, SAST/DAST, vuln triage | Design, Build, Test |
+| [`product-manager`](.claude/agents/product-manager.md) | Security requirements mapped to ASVS 5.0.0 | Start of every feature |
+| [`appsec-engineer`](.claude/agents/appsec-engineer.md) | Threat models, SAST/DAST triage | Design, Build, Test |
 | [`grc-analyst`](.claude/agents/grc-analyst.md) | Compliance mapping, risk register, audit evidence | Plan through Release |
-| [`cloud-platform-engineer`](.claude/agents/cloud-platform-engineer.md) | IaC security, CSPM, secrets, hardening | Design, Build, Release |
-| [`dev-lead`](.claude/agents/dev-lead.md) | Secure coding, PR review, SCA | Every PR |
-| [`release-manager`](.claude/agents/release-manager.md) | Security sign-off, go/no-go gate | Pre-release |
-| [`security-champion`](.claude/agents/security-champion.md) | First-line security Q&A and lightweight review | Any time, any phase |
-| [`ai-security-engineer`](.claude/agents/ai-security-engineer.md) | Prompt injection, agentic risks, LLM supply chain | Any feature using AI/LLMs |
-
----
-
-## Who Do You Call?
+| [`cloud-platform-engineer`](.claude/agents/cloud-platform-engineer.md) | IaC and secrets-handling review | Design, Build, Release |
+| [`dev-lead`](.claude/agents/dev-lead.md) | Secure-coding and dependency review of a change | Every PR |
+| [`release-manager`](.claude/agents/release-manager.md) | Release sign-off and a go/no-go recommendation | Pre-release |
+| [`security-champion`](.claude/agents/security-champion.md) | Quick answers and lightweight review | Any time |
+| [`ai-security-engineer`](.claude/agents/ai-security-engineer.md) | Review of features that call a model: prompt injection, agentic risk | Any feature using AI/LLMs |
 
 ```
 What are you working on?
@@ -77,22 +243,23 @@ What are you working on?
 ├── Designing the architecture?
 │   ├── appsec-engineer          →  "Threat model this design using STRIDE"
 │   ├── cloud-platform-engineer  →  "Review IaC for this feature"
-│   └── ai-security-engineer     →  "Security review — feature calls an LLM"  ← always include this
+│   └── ai-security-engineer     →  "Security review — feature calls an LLM"
 │
 ├── Writing or merging code?
-│   ├── dev-lead       →  "Review PR #N for secure coding issues and dependency risks"
+│   ├── dev-lead         →  "Review PR #N for secure coding issues and dependency risks"
 │   └── appsec-engineer  →  "Triage SAST findings for PR #N"
 │
 ├── Quick security question (any phase)?
 │   └── security-champion  →  "Is this pattern / library safe? Context: ..."
 │
 └── Ready to ship?
-    └── release-manager  →  "Run pre-release security checklist for vX.Y.Z"
+    ├── secure-sdlc gate vX.Y.Z   (enforced)
+    └── release-manager  →  "Run pre-release security checklist for vX.Y.Z"   (advisory draft of the sign-off)
 ```
 
 ---
 
-## Quick start
+## Install options
 
 ### Option 0 — Claude Code Plugin Marketplace
 
@@ -102,7 +269,8 @@ What are you working on?
 /plugin install secure-sdlc-agents@secure-sdlc-agents
 ```
 
-All 8 agents are immediately available in your session. No cloning, no npm, no file copying.
+All 8 agents are available in your session. This installs the advisory half only; for the
+enforced checks (hooks, gate, ASVS verification) use the CLI below.
 
 ---
 
@@ -134,7 +302,7 @@ secure-sdlc --version
 secure-sdlc init
 ```
 
-**No global install** (uses npx; pin a version in CI with `@1.0.0`):
+**No global install** (uses npx; pin an exact version in CI, e.g. `@1.4.0`):
 
 ```bash
 npx @kaademos/secure-sdlc@latest init
@@ -148,6 +316,7 @@ secure-sdlc init --cursor      # scaffold project + .cursor/mcp.json pointing at
 secure-sdlc install-mcp        # merge MCP server into ~/.cursor/mcp.json (and other tools)
 secure-sdlc kickoff            # interactive feature wizard
 secure-sdlc status
+secure-sdlc demo               # two-minute local demonstration
 ```
 
 **Develop / run from a git clone** (no npm publish needed):
@@ -229,44 +398,31 @@ RELEASE     release-manager (go/no-go)
             + cloud-platform-engineer (production hardening)
 ```
 
-**Severity gates:**
+**Severity policy** (what the agents are told, and what a reviewer should hold them to):
 - **CRITICAL** — blocks all gates, no exceptions
 - **HIGH** — blocks Build→Test and Test→Release without documented accepted risk
 - **MEDIUM** — requires remediation plan or accepted risk before release
 - **LOW** — tracked in risk register, does not block
 
----
-## Frequently Asked Questions
-
-**Q: Where do I put my OpenAI or Anthropic API key?**
-You don't need to provide an API key to `secure-sdlc`. This project does not make LLM API calls directly. Instead, it acts as an MCP server and prompt-generation engine that feeds specialized security context to your "host" AI tool (Cursor, Windsurf, Claude Code). Your API keys and billing are handled entirely by your host application.
-
-**Q: Do I have to manually fill out the Markdown templates?**
-No. While the project provides structured templates in `docs/templates/`, you do not fill them out by hand. When you invoke a tool like `sdlc_plan_feature`, the MCP server passes the blank template to your AI assistant, and the AI automatically writes the completed, project-specific markdown file directly to your `docs/` folder.
-
-**Q: Do the AI agents run automatically in my CI/CD pipeline?**
-No, the AI agents are designed to be used locally by developers during the coding process (e.g., in your IDE or terminal). The provided GitHub Actions workflow (`secure-sdlc-gate.yml`) does *not* invoke LLMs. Instead, it acts as a deterministic **gatekeeper**—it runs traditional tools (like Gitleaks, Checkov, CodeQL) and verifies that the AI-generated artifacts actually exist and are fully filled out before allowing a merge.
-
-**Q: Will this use a lot of API tokens/credits?**
-Because this tool feeds comprehensive security frameworks (like OWASP ASVS), infrastructure checklists, and full file templates into your AI's context window, it can consume a significant number of tokens. Ensure your host application (like Claude Code or your Cursor subscription) has sufficient limits for handling large context prompts.
-
-**Q: Can I customize the templates for my own company's requirements?**
-Yes. When you run `secure-sdlc init`, the default templates are copied into your local `docs/templates/` directory. You can modify these markdown files to include your own company's specific compliance headers, and the agents will use your customized versions going forward.
+**What is actually enforced:** `secure-sdlc gate` blocks on an open CRITICAL finding by
+default, and on HIGH too with `--block-on critical,high` (the CI workflow template uses
+that). MEDIUM and LOW are never enforced by a tool — they are policy for people. The
+`gates:` block in `secure-sdlc.yaml` is read by the agents, not by the CLI.
 
 ---
-
 ## MCP tools reference
 
-When using the MCP server (Cursor, Windsurf, etc.), these tools are available:
+When using the MCP server (Cursor, Windsurf, etc.), these tools are available. Every one
+returns a prompt for your AI tool to act on — all of it is **advisory**:
 
 | Tool | What it does |
 |---|---|
-| `sdlc_plan_feature` | ASVS requirements + risk register for a new feature |
+| `sdlc_plan_feature` | ASVS 5.0.0 requirements + risk register for a new feature |
 | `sdlc_threat_model` | STRIDE (+ LINDDUN) threat model |
 | `sdlc_review_pr` | Security review a PR — dev-lead + appsec-engineer |
 | `sdlc_review_infra` | IaC security review (Terraform, Helm, K8s, etc.) |
 | `sdlc_triage_sast` | Triage SAST findings from any tool |
-| `sdlc_release_gate` | Pre-release go/no-go security gate |
+| `sdlc_release_gate` | Draft the release sign-off and a go/no-go *recommendation* (the enforced gate is `secure-sdlc gate`) |
 | `sdlc_check_compliance` | Map controls to SOC 2, ISO 27001, GDPR, PCI DSS, etc. |
 | `sdlc_init_project` | Scaffold Secure SDLC structure in a project |
 | `sdlc_security_champion` | Quick security Q&A and lightweight code review |
@@ -277,50 +433,59 @@ When using the MCP server (Cursor, Windsurf, etc.), these tools are available:
 ## CLI commands reference
 
 ```bash
-secure-sdlc init           # Scaffold docs, hooks, CI, config in current project
-secure-sdlc init --cursor  # Also install Cursor MCP config and rules
-secure-sdlc kickoff        # Interactive wizard to start a new feature
-secure-sdlc status         # Show current SDLC phase and artefact status
-secure-sdlc review         # Security review a file or diff
-secure-sdlc gate v1.2.0    # Run pre-release security gate check
-secure-sdlc install-mcp    # Install MCP server for Cursor / Claude Code / Windsurf
-secure-sdlc paths          # Show package root + MCP path (after npm install -g)
+# Enforced — deterministic, no model, exit code means something
+secure-sdlc demo                    # Two-minute local demonstration on the bundled vulnerable app
+secure-sdlc init                    # Scaffold docs, agents, hooks, CI workflow, config
+secure-sdlc init --cursor           # …and Cursor MCP config and rules
+secure-sdlc status                  # Current SDLC phase; which artefacts are present and filled
+secure-sdlc asvs verify [paths]     # Every ASVS reference exists in 5.0.0   (--strict, --json)
+secure-sdlc asvs show <id>          # Official text of one requirement
+secure-sdlc gate v1.2.0             # Release gate: GO / NO-GO   (--block-on critical,high, --json)
+
+# Helpers — print prompts for your AI tool; they check nothing themselves
+secure-sdlc kickoff                 # Interactive wizard that prints the agent commands for a new feature
+secure-sdlc review [file]           # Prints a ready-to-paste review prompt
+secure-sdlc install-mcp             # Register the MCP server with Cursor / Claude Code / Windsurf
+secure-sdlc paths                   # Package root and MCP server path
 ```
+
+Exit codes: `0` pass / GO, `1` fail / NO-GO, `2` usage error.
 
 ---
 
 ## Git hooks
 
-Included in `hooks/`:
+Included in `hooks/`, installed by `secure-sdlc init`:
 
-- **`pre-commit`** — secret detection, lock file checks, security anti-pattern scan
-- **`pre-push`** — artefact gate for protected branches, open finding check
+- **`pre-commit`** — blocks on high-confidence secret patterns; warns on lock-file drift and
+  a few code anti-patterns. [Measured](docs/evidence/controls-benchmark.md): it catches most
+  but not all secret formats.
+- **`pre-push`** — on protected branches, blocks if `threat-model.md` or `sast-findings.md`
+  is missing or still a blank template; warns about possible open CRITICAL findings.
 
-Install:
+Hooks run on the developer's machine and are skipped by `--no-verify`. Treat them as fast
+feedback. The CI workflow is the enforcement point.
+
 ```bash
-bash /path/to/secure-sdlc-agents/hooks/install.sh
-# OR via CLI:
-secure-sdlc init  # installs hooks automatically
+bash /path/to/secure-sdlc-agents/hooks/install.sh    # or: secure-sdlc init
 ```
 
 ---
 
 ## GitHub Actions
 
-`.github/workflows/secure-sdlc-gate.yml` adds:
+`.github/workflows/secure-sdlc-gate.yml` (copied by `init`) runs only deterministic tools.
+No job calls a model and no AI API key is needed:
 
-- **Artefact gate** — blocks PRs to main/master if required security docs are missing
+- **Artefact gate** — blocks PRs to main/master if required security docs are missing or blank
+- **ASVS reference check** — `secure-sdlc asvs verify docs --strict`
 - **Secret scanning** (Gitleaks)
 - **Dependency audit** (npm audit, pip-audit)
-- **IaC scanning** (Checkov — Terraform, K8s, Docker)
-- **SAST** (CodeQL — JavaScript/TypeScript, Python)
-- **Release gate** — full pre-release checklist on `workflow_dispatch`
+- **IaC scanning** (Checkov — Terraform, K8s, Docker; reports, does not fail the job)
+- **SAST** (CodeQL — JavaScript/TypeScript, Python, Ruby, Go, Java/Kotlin)
+- **Release gate** — `secure-sdlc gate <version> --block-on critical,high --json` on `workflow_dispatch`
 
-Copy to your project:
-```bash
-mkdir -p .github/workflows
-cp /path/to/secure-sdlc-agents/.github/workflows/secure-sdlc-gate.yml .github/workflows/
-```
+These only enforce anything if branch protection makes them required checks.
 
 ---
 
@@ -385,7 +550,7 @@ In `warp-workflows/` — import into Warp for one-click SDLC automation:
 
 ## Project configuration
 
-Create `secure-sdlc.yaml` in your project root:
+`secure-sdlc init` writes `secure-sdlc.yaml`:
 
 ```yaml
 project:
@@ -395,55 +560,61 @@ project:
 security:
   asvs_level: L2
   frameworks: [SOC2, GDPR]
-  gates:
-    build_to_test:
-      block_on: [CRITICAL, HIGH]
-    test_to_release:
-      block_on: [CRITICAL, HIGH]
 ```
 
-Generate one automatically: `secure-sdlc init`
+The agents read this file for the ASVS level and compliance frameworks. The CLI does not
+read its `gates:` block — pass `--block-on` to `secure-sdlc gate` instead.
 
 ---
 
-## A note on what these agents are — and aren't
+## Frequently asked questions
 
-These agents produce **guidance, not guarantees**.
+**Where do I put my OpenAI or Anthropic API key?**
+Nowhere. This project makes no model calls. The enforced checks are local code. The agents
+are prompts that run inside the AI tool you already use, on that tool's account and billing.
 
-They will help a team ask the right questions earlier, produce consistent artefacts,
-and catch common mistakes that would otherwise slip through. They will not replace a
-skilled AppSec engineer, a qualified GRC practitioner, or a thorough penetration test.
+**Do the agents run in CI?**
+No. The CI workflow runs deterministic tools only. Agents run where a developer can read
+and correct what they produce.
 
-Every output should be reviewed by a human with relevant expertise before it is acted on
-or used as audit evidence. The threat model is a starting point, not a final document.
+**Do I fill in the templates by hand?**
+The agents draft them into `docs/`. You review and correct the drafts — that review is the
+point, not an optional extra.
 
-Security practitioners are right to be sceptical of anything that claims to automate
-security away. This project does not make that claim. It makes security practices easier
-to start, easier to maintain, and harder to skip — which is most of the battle.
+**Can I rely on a GO from the release gate?**
+A GO means the evidence exists, is filled in, cites real ASVS requirements and records no
+open blocker. It says nothing about whether that evidence is right. Someone accountable
+still reads it and signs.
 
-If you find guidance in an agent file that is wrong or dangerously out of date,
-please [open an issue](.github/ISSUE_TEMPLATE/guidance-correction.md).
+**Will it use many tokens?**
+The agent prompts and templates are large. In our measured review runs on a 450-line app,
+a single run cost roughly $0.30–0.40 with or without the agents.
+
+**Can I customise the templates?**
+Yes. `init` copies them into `docs/`; edit them freely. Keep the placeholders
+(`[Feature Name]`, `[YYYY-MM-DD]`) in unfilled templates — the gate uses them to tell a
+blank template from a real document.
 
 ---
 
 ## Prerequisites
 
-- [Claude Code](https://docs.anthropic.com/en/docs/claude-code) for sub-agent usage
 - Node.js 18+ for the CLI and MCP server
-- Optional: `npm install -g @kaademos/secure-sdlc` for the `secure-sdlc` command on your PATH
-- Any MCP-compatible AI tool for the `sdlc_*` tools
+- git and bash for the hooks (macOS, Linux, WSL, Git Bash)
+- For the agents: [Claude Code](https://docs.anthropic.com/en/docs/claude-code), or any
+  MCP-compatible AI tool for the `sdlc_*` tools
 
 ---
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). High-value contributions:
+See [CONTRIBUTING.md](CONTRIBUTING.md). The most useful contributions right now are
+evidence, not features:
 
-- Additional compliance frameworks (HIPAA, FedRAMP, NIS2)
-- Stack profiles for .NET, Rust, and Laravel
-- More worked examples (OAuth flows, payment processing, AI features)
-- Integration guides for specific SAST/DAST tools
-- Translations of agent prompts
+- Labelled samples for `bench/controls/` — especially ones the controls get wrong
+- A harder evaluation target than Ledgerly, so the agent comparison is no longer saturated
+- Corrections to ASVS mappings in stack profiles and examples
+- Reports of where an agent gave wrong guidance on real code
 
 ---
 
@@ -460,4 +631,5 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). High-value contributions:
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE).
+MIT — see [LICENSE](LICENSE). The bundled ASVS requirement list in `cli/src/data/` is © The OWASP
+Foundation, CC BY-SA 4.0 — see [`cli/src/data/README.md`](cli/src/data/README.md).

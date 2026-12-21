@@ -222,9 +222,9 @@ const TOOLS = [
   {
     name: "sdlc_release_gate",
     description:
-      "Run the pre-release security gate. Aggregates all phase artefacts, applies severity thresholds, " +
-      "and produces a formal go/no-go decision. Invokes the release-manager agent. " +
-      "Must be run before any production deployment.",
+      "Draft the pre-release security sign-off: aggregates all phase artefacts, applies severity thresholds, " +
+      "and recommends go/no-go. ADVISORY — this is AI-generated text for a human to review, not an enforcement " +
+      "decision. The enforced, deterministic gate is the CLI command `secure-sdlc gate <version>`, which calls no model.",
     inputSchema: {
       type: "object",
       properties: {
@@ -377,7 +377,10 @@ function handlePlanFeature(args) {
   }
   output += `\n### Step 1 — Product Manager: Security Requirements\n\n`;
   output += `Using the elicitation checklist in your agent instructions, produce a complete `;
-  output += `security-requirements.md for this feature. Map every requirement to ASVS ${asvs_level} controls.\n\n`;
+  output += `security-requirements.md for this feature. Map every requirement to an OWASP ASVS 5.0.0 `;
+  output += `requirement at ${asvs_level}, written in versioned form (v5.0.0-<chapter>.<section>.<requirement>, `;
+  output += `e.g. v5.0.0-8.2.2). Do not use ASVS 4.0 IDs. After saving, run \`secure-sdlc asvs verify docs/\` `;
+  output += `if a shell is available: it checks every reference against the ASVS 5.0.0 requirement list.\n\n`;
   output += `Then, acting as the GRC Analyst:\n\n${grcPrompt}\n\n`;
   output += `### Step 2 — GRC Analyst: Risk Register + Compliance Mapping\n\n`;
   output += `Initialise the risk register for this feature. Identify the top 5-8 risks. `;
@@ -506,7 +509,7 @@ function handleReleaseGate(args) {
   const { version, docs_path, open_findings_summary } = args;
 
   const prompt = buildPromptPrefix("release-manager");
-  const template = readTemplate("release-sign-off");
+  const template = readTemplate("release-security-sign-off");
 
   let output = `${prompt}## Task: Pre-Release Security Gate — ${version}\n\n`;
   if (docs_path) {
@@ -516,8 +519,13 @@ function handleReleaseGate(args) {
   if (open_findings_summary) {
     output += `**Open findings requiring gate evaluation:**\n${open_findings_summary}\n\n`;
   }
-  output += `Run the full pre-release security checklist from your agent instructions. `;
-  output += `Produce a formal go/no-go decision with documented rationale.\n\n`;
+  output += `**This is an advisory review.** The enforced release gate is a deterministic CLI check that calls no model:\n\n`;
+  output += `    secure-sdlc gate ${version} --json\n\n`;
+  output += `If you can run commands, run it first and quote its decision and blockers verbatim. `;
+  output += `If it reports NO-GO, your recommendation is NO-GO — do not argue it down. `;
+  output += `If you cannot run it, say so explicitly in the sign-off.\n\n`;
+  output += `Then run the full pre-release security checklist from your agent instructions and `;
+  output += `produce a go/no-go **recommendation** with documented rationale, for a named human to approve.\n\n`;
   output += `**Severity gate rules:**\n`;
   output += `- CRITICAL unmitigated → NO-GO, no exceptions\n`;
   output += `- HIGH unmitigated without documented accepted risk → NO-GO\n`;

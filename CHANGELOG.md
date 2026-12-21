@@ -6,6 +6,52 @@ Format follows [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ---
 
+## [1.4.0] — 2026-12-21
+
+Repositioning, and the evidence to back it. No new agents. The project is now described as
+**developer-first security workflows for AI-assisted software development**: advisory AI
+agents that draft reviewable evidence, and deterministic checks that enforce. AI-generated
+guidance complements human expertise and deterministic controls; it does not replace them.
+
+Measuring the existing controls found defects in them. Those are fixed here and listed
+under **Fixed**, with before-and-after figures in `docs/evidence/`.
+
+### Added
+- **`secure-sdlc demo`** — a two-minute, fully local demonstration (no API key, no network, no model) against Ledgerly, a deliberately vulnerable invoicing API bundled in `examples/demo-app/`. Shows the pre-commit hook refusing a credential, the ASVS check catching an invented and an out-of-date reference, and the release gate blocking on open CRITICAL findings.
+- **`secure-sdlc asvs verify [paths]`** and **`secure-sdlc asvs show <id>`** — deterministic OWASP ASVS **5.0.0** reference checking against a bundled copy of the official requirement list (345 requirements; `cli/src/data/asvs-5.0.0.json`, © OWASP Foundation, CC BY-SA 4.0, text unmodified). Fails on a requirement that does not exist or on another ASVS version; `--strict` also fails on references that do not state their version; `--json` for machines. Prints the official requirement text beside every reference so a reviewer can check the mapping.
+- **Release gate: ASVS check, `--json`, `--block-on`** — `secure-sdlc gate` now blocks on invalid ASVS references in the release artefacts, emits a machine-readable result with `--json`, and can block on open HIGH findings with `--block-on critical,high` (default remains CRITICAL only).
+- **Evidence** (`docs/evidence/`, `bench/`):
+  - *Enforced controls benchmark* (`npm run bench:controls`) — detection and false-positive rates for the pre-commit hook, the gate's open-finding detection, and the ASVS check, on labelled samples. Deterministic; runs in seconds.
+  - *Agent comparison* (`npm run bench:agents`, `bench:agents:score`) — `dev-lead` and `appsec-engineer` against an unconfigured coding agent on the demo app, three runs per arm, raw model outputs committed, deterministic scoring against ground truth. Result: every arm found all 16 seeded vulnerabilities with no false positives — **configuration did not improve detection on this target**. It did change ASVS traceability: 0 of 45 unconfigured references pointed at the right ASVS 5.0.0 chapter, against 76 of 79 configured.
+  - `test/evidence.test.js` fails if any committed figure — including those quoted in the README — no longer matches what the code and saved runs produce.
+- **Documentation** — `docs/quickstart.md` (five-minute onboarding), `docs/advisory-vs-enforced.md` (what is AI output and what can block, per component, with bypasses), `docs/limitations.md` (failure cases and what is unmeasured), `docs/asvs.md` (reference format and what the check does and does not prove).
+- **Tests** — `test/asvs.test.js`, `test/gate.test.js`, `test/evidence.test.js`; guards that the CI workflow pins the CLI to the package version, that the lockfile version matches, and that no description claims to replace security expertise. 54 tests, up from 23.
+
+### Changed
+- **Positioning** in `README.md`, `package.json`, the plugin manifests, the CLI and the MCP package. The README's "4-Minute Problem" section is removed: it implied the agents catch what an unconfigured assistant misses, which the measurements do not support.
+- **ASVS references are versioned everywhere** — `v5.0.0-<chapter>.<section>.<requirement>`, the form the standard recommends — across agents, templates, stack profiles, skills and examples. A test now fails the build on any invalid or unversioned reference in the repository.
+- **Agent prompts** — `product-manager` lists the ASVS 5.0.0 chapters (it still listed the 4.0 ones) and is told to leave a mapping empty rather than guess; all eight agents carry a short statement that their output is advisory, to be reviewed, and not an enforcement decision. `CLAUDE.md` gains the matching orchestration rule.
+- **CI workflow template** (`secure-sdlc-gate.yml`) — adds an ASVS reference step; the release-gate job now runs `secure-sdlc gate --block-on critical,high --json` (the same check as local) instead of an inline script that only tested for file existence; the CLI is pinned to an exact version; workflow inputs are passed through `env:` rather than interpolated into shell.
+- **MCP `sdlc_release_gate`** is described as what it is — an advisory draft of the sign-off — and instructs the model to run the real gate and quote it. MCP server version 1.1.0.
+- **`secure-sdlc init`** prints what is enforced and what is advisory, and its next steps start with `demo` and `asvs verify`.
+
+### Fixed
+- **40 of the repository's 110 ASVS references pointed at the wrong requirement.** The 4.0→5.0 migration in 1.2.0 produced IDs that exist in 5.0.0 but mean something else — e.g. `V3.5.2` (a CORS requirement) for rate limiting, `V4.1.1` (Content-Type) for security headers, `V14.1.1` (data classification) for encryption at rest, and most of the file-upload example. Each was corrected by reading the official requirement text. Requirements with no ASVS 5.0.0 equivalent now say so.
+- **Pre-commit hook missed most of what its own patterns targeted** — it blocked 9 of 26 synthetic secrets; now 18 of 26. The private-key pattern began with `-----` and was parsed by `grep` as an option, so it never matched; `\x27` and `\s` inside bracket expressions were literal characters, so single-quoted values never matched and `[^:@\s]` excluded the letter "s"; key names were matched case-sensitively; unquoted `.env`-style values were ignored. The test/example-file exemption also never applied (missing `-E`), blocking fixtures it was meant to allow.
+- **Release gate could pass an open CRITICAL finding** — a status of "Unresolved" or "unmitigated" contains "resolved"/"mitigated" and was read as closed. Negations are now recognised.
+- **Release gate could not pass a clean report** — any line containing "CRITICAL" counted as an open finding, including the summary table of a correctly filled template (false alarms on 17 of 42 clean samples; now 1 of 42). Findings are now parsed by block, table and count.
+- **Release gate blocked on an untouched optional template** — `init` copies the optional `infra-security-review.md`; left blank, it made every release NO-GO. It is now a warning.
+- **`secure-sdlc gate --json` / `asvs verify --json` output could be truncated** when piped (process exited before stdout flushed).
+- **MCP `sdlc_release_gate` silently omitted the sign-off template** — it still asked for `release-sign-off`, renamed in 1.3.2.
+- **`security-champion` cited a non-existent "ASVS L2 minimum of 12"** for bcrypt cost; **`security-requirements.md` template** listed ASVS 4.0 chapter numbers.
+- **`package-lock.json` version** was left at 1.3.1 through the 1.3.2 release.
+
+### Notes
+- The gate is stricter in one way that can turn a previous GO into NO-GO: an ASVS reference that does not exist in 5.0.0 now blocks. Run `secure-sdlc asvs verify docs/` to see them.
+- `examples/demo-app/app/` is intentionally vulnerable. Code scanning on this repository will raise alerts for it; that is expected.
+
+---
+
 ## [1.3.2] — 2026-07-30
 
 ### Fixed

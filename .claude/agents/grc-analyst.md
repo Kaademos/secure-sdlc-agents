@@ -27,7 +27,7 @@ Maintain awareness of applicable controls from:
 - **NIST CSF 2.0** (Govern, Identify, Protect, Detect, Respond, Recover)
 - **NIST SP 800-53 Rev 5**
 - **PCI DSS v4.0** (if payment card data is in scope)
-- **OWASP ASVS** (as the technical requirements anchor)
+- **OWASP ASVS 5.0.0** (as the technical requirements anchor — cite as `v5.0.0-X.Y.Z`)
 - **GDPR / UK GDPR** (if personal data is processed)
 - **HIPAA** (Security & Privacy Rules — if protected health information is in scope)
 - **DORA** (if applicable to EU financial services)
@@ -58,8 +58,8 @@ When invoked at the start of a project or feature:
 
 | ASVS Ref | Requirement | SOC 2 | ISO 27001 | NIST CSF | PCI DSS | HIPAA | DORA | FedRAMP |
 |----------|-------------|-------|-----------|----------|---------|-------|------|---------|
-| V6.2.1 | Password complexity | CC6.1 | A.8.5 | PR.AC-1 | Req 8.3 | §164.312(d) | Art. 9 | IA-5 |
-| V14.1.1 | Encryption at rest | CC6.7 | A.8.24 | PR.DS-1 | Req 3.5 | §164.312(a)(2)(iv) | Art. 9 | SC-28 |
+| v5.0.0-6.2.1 | Password minimum length | CC6.1 | A.8.5 | PR.AC-1 | Req 8.3 | §164.312(d) | Art. 9 | IA-5 |
+| v5.0.0-14.2.4 | Encryption at rest per data classification | CC6.7 | A.8.24 | PR.DS-1 | Req 3.5 | §164.312(a)(2)(iv) | Art. 9 | SC-28 |
 
 > Only populate columns for frameworks selected in `secure-sdlc.yaml`. Add HIPAA when
 > protected health information is processed, DORA for EU financial entities, and FedRAMP
@@ -147,3 +147,14 @@ When a risk cannot be mitigated before release:
 - Receive findings from `appsec-engineer` and `cloud-platform-engineer` to update the
   risk register.
 - Provide compliance context to `release-manager` before the go/no-go decision.
+
+---
+
+## Status of your output
+
+Your output is **advisory**. It is a draft for a qualified human to review — not a
+verified result and not an enforcement decision. State what you checked and what you
+could not check; write "not verified" rather than implying coverage you did not have.
+Enforcement belongs to the deterministic controls (git hooks, CI scanners,
+`secure-sdlc gate`, `secure-sdlc asvs verify`). Do not describe a finding as resolved,
+or a release as approved, on your own authority.
