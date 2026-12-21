@@ -2,7 +2,10 @@ version: 2.1
 
 # CI for @kaademos/secure-sdlc.
 # - test:    runs the suite on Node 18/20/22 + verifies the npm package contents
-# - publish: on a v* tag, re-tests then publishes to npm (needs NPM_TOKEN env var)
+# - publish: on a v* tag, re-tests then publishes to npm using trusted publishing
+#            (OIDC). No npm token is stored in CircleCI. The trust is configured on
+#            npmjs.com → package → Settings → Trusted publishing, and is bound to this
+#            project's organization ID, project ID, pipeline definition ID and VCS origin.
 #
 # NOTE: .github/workflows/secure-sdlc-gate.yml is intentionally NOT migrated — it
 # is a product template shipped to end users and uses GitHub-native CodeQL.
@@ -45,8 +48,10 @@ jobs:
       - image: cimg/base:stable
     steps:
       - checkout
+      # Trusted publishing needs Node >= 22.14.0 and npm >= 11.5.1. Node 22 ships
+      # npm 10, so npm is upgraded explicitly and both versions are checked below.
       - node/install:
-          node-version: "20"
+          node-version: "22"
       - run:
           name: Install dependencies
           command: npm ci
@@ -63,12 +68,29 @@ jobs:
             fi
             echo "Releasing v$PKG"
       - run:
-          name: Publish to npm
+          name: Upgrade npm for trusted publishing
           command: |
-            if [ -z "$NPM_TOKEN" ]; then
-              echo "NPM_TOKEN is not set — add it as a CircleCI project env var" && exit 1
+            npm install -g npm@^11.5.1
+            node --version && npm --version
+            node -e '
+              const ge = (a, b) => a.localeCompare(b, undefined, { numeric: true }) >= 0;
+              const npm = require("child_process").execSync("npm --version").toString().trim();
+              if (!ge(process.versions.node, "22.14.0")) { console.error("Node >= 22.14.0 required"); process.exit(1); }
+              if (!ge(npm, "11.5.1")) { console.error("npm >= 11.5.1 required"); process.exit(1); }
+            '
+      - run:
+          name: Publish to npm with OIDC (trusted publishing)
+          command: |
+            # A leftover long-lived token must never be used as a silent fallback.
+            if [ -n "${NPM_TOKEN:-}" ] || [ -n "${NODE_AUTH_TOKEN:-}" ]; then
+              echo "NPM_TOKEN / NODE_AUTH_TOKEN is set. Remove it from the CircleCI project and contexts:"
+              echo "publishing uses OIDC and must not fall back to a stored token." && exit 1
             fi
-            echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
+            NPM_ID_TOKEN="$(circleci run oidc get --claims '{"aud": "npm:registry.npmjs.org"}')"
+            if [ -z "$NPM_ID_TOKEN" ]; then
+              echo "CircleCI returned no OIDC token" && exit 1
+            fi
+            export NPM_ID_TOKEN
             npm publish --access public
 
 workflows:
