@@ -194,13 +194,13 @@ DATABASE_URL = env('DATABASE_URL')
 
 | ASVS Ref | Control | Django Implementation |
 |----------|---------|----------------------|
-| V6.2.1 | Password complexity | `AUTH_PASSWORD_VALIDATORS` |
-| V7.4.1 | Session invalidation on logout | `django.contrib.auth.logout()` clears session |
-| V8.3.1 | Auth on endpoints | `@login_required` / `permission_classes` |
-| V8.2.2 | Object-level auth | Explicit ownership checks before returning objects |
-| V1.2.4 | No SQL injection | Use ORM; avoid `.raw()` with user input |
-| V4.1.1 | Security headers | Django SecurityMiddleware |
-| V3.5.1 | CSRF | CsrfViewMiddleware (enabled by default) |
+| v5.0.0-6.2.1 | Password length and strength | `AUTH_PASSWORD_VALIDATORS` |
+| v5.0.0-7.4.1 | Session invalidation on logout | `django.contrib.auth.logout()` clears session |
+| v5.0.0-8.2.1 | Auth on endpoints | `@login_required` / `permission_classes` |
+| v5.0.0-8.2.2 | Object-level auth | Explicit ownership checks before returning objects |
+| v5.0.0-1.2.4 | No SQL injection | Use ORM; avoid `.raw()` with user input |
+| v5.0.0-3.4.1, v5.0.0-3.4.4 | Security headers | Django SecurityMiddleware |
+| v5.0.0-3.5.1 | CSRF | CsrfViewMiddleware (enabled by default) |
 
 ---
 

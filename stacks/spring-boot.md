@@ -409,16 +409,16 @@ restTemplate.getForObject(userSuppliedUrl, String.class);
 
 | ASVS Ref | Control | Spring Implementation |
 |----------|---------|-----------------------|
-| V8.3.1 | Auth on all endpoints | Filter chain ending `.anyRequest().authenticated()` |
-| V8.2.2 | Object-level authorisation | Ownership scoped into the repository query |
-| V2.2.1 | Input validation | `@Valid` on DTOs; `@Validated` on the class for params |
-| V1.2.4 | No SQL injection | Derived queries / bound `@Query` params; never concatenate |
-| V1.3.1 | Output encoding (XSS) | Thymeleaf `th:text`; sanitise before `th:utext` |
-| V11.4.2 | Password storage | `DelegatingPasswordEncoder` → BCrypt (strength ≥ 12) or Argon2 |
-| V3.5.1 | CSRF | Enabled by default; `CookieCsrfTokenRepository` for SPAs |
-| V4.1.1 | Security headers | `HeadersConfigurer` — CSP must be added explicitly |
-| V14.1.1 | Don't confirm resource existence | Return 404, not 403, for records the caller can't see |
-| V16.3.1 | Auth event logging | `AuthenticationSuccess`/`FailureEvent` listeners |
+| v5.0.0-8.2.1 | Auth on all endpoints | Filter chain ending `.anyRequest().authenticated()` |
+| v5.0.0-8.2.2 | Object-level authorisation | Ownership scoped into the repository query |
+| v5.0.0-2.2.1 | Input validation | `@Valid` on DTOs; `@Validated` on the class for params |
+| v5.0.0-1.2.4 | No SQL injection | Derived queries / bound `@Query` params; never concatenate |
+| v5.0.0-1.2.1, v5.0.0-1.3.1 | Output encoding (XSS) | Thymeleaf `th:text`; sanitise before `th:utext` |
+| v5.0.0-11.4.2 | Password storage | `DelegatingPasswordEncoder` → BCrypt (strength ≥ 12) or Argon2 |
+| v5.0.0-3.5.1 | CSRF | Enabled by default; `CookieCsrfTokenRepository` for SPAs |
+| v5.0.0-3.4.1, v5.0.0-3.4.3, v5.0.0-3.4.4 | Security headers | `HeadersConfigurer` — CSP must be added explicitly |
+| v5.0.0-8.2.2 | Don't confirm resource existence | Return 404, not 403, for records the caller can't see |
+| v5.0.0-16.3.1 | Auth event logging | `AuthenticationSuccess`/`FailureEvent` listeners |
 
 ---
 

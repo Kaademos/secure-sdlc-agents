@@ -190,18 +190,23 @@ export default async function init(options) {
 
   // Print summary
   console.log("\n" + chalk.bold.green("✓ Secure SDLC initialised successfully\n"));
+  console.log(chalk.bold("What you now have:\n"));
+  console.log(chalk.dim("  Enforced (deterministic, no model):  git hooks · CI workflow · secure-sdlc gate · secure-sdlc asvs verify"));
+  console.log(chalk.dim("  Advisory (AI drafts, you review):    .claude/agents/ · docs/ templates\n"));
   console.log(chalk.bold("Next steps:\n"));
-  console.log(`  ${chalk.cyan("1.")} Start the Plan phase:\n`);
+  console.log(`  ${chalk.cyan("1.")} See the enforced checks work, locally, with no API key (takes seconds):\n`);
+  console.log(chalk.dim(`     secure-sdlc demo\n`));
+  console.log(`  ${chalk.cyan("2.")} Draft security requirements for a feature (advisory — review what it writes):\n`);
   console.log(
     chalk.dim(`     claude --agent product-manager "Define security requirements for [your feature]"\n`)
   );
   console.log(
     chalk.dim(`     # OR if using MCP: sdlc_plan_feature({ feature_description: "..." })\n`)
   );
-  console.log(`  ${chalk.cyan("2.")} Check your current status:\n`);
+  console.log(`  ${chalk.cyan("3.")} Check that every ASVS reference in the draft is real:\n`);
+  console.log(chalk.dim(`     secure-sdlc asvs verify docs/\n`));
+  console.log(`  ${chalk.cyan("4.")} See where you are, and what the release gate still needs:\n`);
   console.log(chalk.dim(`     secure-sdlc status\n`));
-  console.log(`  ${chalk.cyan("3.")} Run the feature kickoff wizard:\n`);
-  console.log(chalk.dim(`     secure-sdlc kickoff\n`));
 
   if (stack.name !== "unknown") {
     const { getStackSecurityNotes, getStackProfile } = await import("../utils/stack-detect.js");

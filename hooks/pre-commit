@@ -44,21 +44,32 @@ fi
 # 1. SECRET DETECTION
 # Pattern-based scan on staged changes.
 # High-confidence patterns = block commit.
-# Medium-confidence patterns = warn.
+# Medium-confidence patterns = block, or warn only in test/example files.
+# This is a fast first line, not a secret scanner: measured detection and
+# false-positive rates are in docs/evidence/controls-benchmark.md. Keep a real
+# scanner (Gitleaks, in the CI workflow) behind it.
 # ──────────────────────────────────────────────────────────────────
 print_header "Secret Detection"
 
 STAGED_DIFF=$(git diff --cached 2>/dev/null || true)
 
-# High-confidence patterns — block on match
+# Patterns are POSIX extended regular expressions (grep -E). Three rules keep
+# them portable and correct — each was a real bug before v1.4.0:
+#   - always pass the pattern with `-e`: one starting with "-----" is otherwise
+#     parsed by grep as an option and silently never matches;
+#   - no `\x27` or `\s`: inside a bracket expression they are literal characters
+#     ("[^\s]" excludes backslash and the letter s), so use ${Q} and [[:space:]];
+#   - key NAMES are matched case-insensitively (API_KEY and api_key are the same
+#     mistake); token PREFIXES are not (AKIA, ghp_ are case-sensitive formats).
+Q="[\"']"          # a single or double quote
+S="[[:space:]]*"   # optional whitespace
+
+# High-confidence, case-sensitive token formats — block on match
 HIGH_PATTERNS=(
-  # AWS credentials
+  # AWS access key ID
   'AKIA[0-9A-Z]{16}'
-  'aws_secret_access_key\s*=\s*["\x27][A-Za-z0-9/+=]{40}["\x27]'
-  # Generic API key assignments with long values
-  '(api_key|apikey|api_secret|client_secret|access_token)\s*[:=]\s*["\x27][A-Za-z0-9_\-]{32,}["\x27]'
   # Private keys
-  '-----BEGIN (RSA |EC |OPENSSH |DSA )?PRIVATE KEY'
+  '-----BEGIN (RSA |EC |OPENSSH |DSA |ENCRYPTED )?PRIVATE KEY'
   # GitHub tokens
   'ghp_[A-Za-z0-9]{36}'
   'github_pat_[A-Za-z0-9_]{82}'
@@ -66,37 +77,55 @@ HIGH_PATTERNS=(
   'sk_live_[A-Za-z0-9]{24,}'
   # Twilio
   'SK[a-z0-9]{32}'
-  # Hardcoded connection strings with credentials
-  '(mysql|postgresql|mongodb|redis):\/\/[^:@\s]+:[^@\s]+@'
+  # Connection strings with inline credentials. The password may not start with
+  # $, { or < — that is a template (${DB_PASSWORD}, <password>), not a secret.
+  "(mysql|postgres|postgresql|mongodb|mongodb\+srv|redis|amqp)://[^:@/[:space:]]+:[^@[:space:]\$<{][^@[:space:]]*@"
 )
 
-# Medium-confidence patterns — warn only
+# High-confidence assignments, key name matched case-insensitively — block on match
+HIGH_PATTERNS_CI=(
+  "aws_secret_access_key${S}[:=]${S}${Q}?[A-Za-z0-9/+=]{40}${Q}?"
+  # Generic API key assignments with long values (quotes optional: .env files)
+  "(api_key|apikey|api_secret|client_secret|access_token)${Q}?${S}[:=]${S}${Q}?[A-Za-z0-9_-]{32,}"
+)
+
+# Medium-confidence patterns — block, unless the surrounding diff is clearly a
+# test / example / fixture file, in which case warn only.
 MEDIUM_PATTERNS=(
-  'password\s*=\s*["\x27][^"\x27]{8,}["\x27]'
-  'passwd\s*=\s*["\x27][^"\x27]{8,}["\x27]'
-  'secret\s*=\s*["\x27][^"\x27]{8,}["\x27]'
-  'token\s*=\s*["\x27][^"\x27]{20,}["\x27]'
-  'Authorization:\s*Bearer\s+[A-Za-z0-9._\-]+'
+  "password${S}=${S}${Q}[^\"']{8,}${Q}"
+  "passwd${S}=${S}${Q}[^\"']{8,}${Q}"
+  "secret${S}=${S}${Q}[^\"']{8,}${Q}"
+  "token${S}=${S}${Q}[^\"']{20,}${Q}"
+  "Authorization:${S}Bearer[[:space:]]+[A-Za-z0-9._-]+"
 )
 
 SECRET_FOUND=0
 
+report_high() {
+  local pattern="$1" match="$2"
+  print_fail "CRITICAL SECRET DETECTED — pattern: ${pattern:0:40}..."
+  echo -e "      ${RED}Match context: ${match:0:120}${NC}"
+  echo ""
+  SECRET_FOUND=1
+  BLOCKERS=$((BLOCKERS + 1))
+}
+
 for pattern in "${HIGH_PATTERNS[@]}"; do
-  if echo "$STAGED_DIFF" | grep -qE "$pattern" 2>/dev/null; then
-    MATCH=$(echo "$STAGED_DIFF" | grep -E "$pattern" | head -1)
-    print_fail "CRITICAL SECRET DETECTED — pattern: ${pattern:0:40}..."
-    echo -e "      ${RED}Match context: ${MATCH:0:120}${NC}"
-    echo ""
-    SECRET_FOUND=1
-    BLOCKERS=$((BLOCKERS + 1))
+  if echo "$STAGED_DIFF" | grep -qE -e "$pattern" 2>/dev/null; then
+    report_high "$pattern" "$(echo "$STAGED_DIFF" | grep -E -e "$pattern" | head -1)"
+  fi
+done
+
+for pattern in "${HIGH_PATTERNS_CI[@]}"; do
+  if echo "$STAGED_DIFF" | grep -qiE -e "$pattern" 2>/dev/null; then
+    report_high "$pattern" "$(echo "$STAGED_DIFF" | grep -iE -e "$pattern" | head -1)"
   fi
 done
 
 for pattern in "${MEDIUM_PATTERNS[@]}"; do
-  if echo "$STAGED_DIFF" | grep -qE "$pattern" 2>/dev/null; then
-    MATCH=$(echo "$STAGED_DIFF" | grep -E "$pattern" | head -1)
-    # Skip if it's clearly a test/example file
-    if echo "$STAGED_DIFF" | grep -B5 -A5 "$pattern" | grep -qiE "(test|spec|example|fixture|mock|fake|dummy)"; then
+  if echo "$STAGED_DIFF" | grep -qE -e "$pattern" 2>/dev/null; then
+    # Warn only if it's clearly a test/example file
+    if echo "$STAGED_DIFF" | grep -E -B5 -A5 -e "$pattern" | grep -qiE "(test|spec|example|sample|fixture|mock|fake|dummy)"; then
       print_warn "Possible secret in test/example file — verify this is not a real credential"
     else
       print_warn "Possible secret detected — verify this is not a real credential"

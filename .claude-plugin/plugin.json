@@ -1,7 +1,7 @@
 {
   "name": "secure-sdlc-agents",
-  "version": "1.3.2",
-  "description": "A team of AI security specialists embedded in your coding workflow. 8 agents covering every phase of the Secure SDLC: requirements, threat modelling, code review, IaC security, compliance, and release gating. Works with Claude Code, Cursor, Windsurf, and any MCP-compatible tool.",
+  "version": "1.4.0",
+  "description": "Developer-first security workflows for AI-assisted software development. 8 specialist agents that draft ASVS 5.0.0-mapped requirements, threat models, code and IaC reviews, and release sign-offs as reviewable evidence. Agent output is advisory and complements human expertise and deterministic security controls; it does not replace them. Works with Claude Code, Cursor, Windsurf, and any MCP-compatible tool.",
   "author": {
     "name": "Kaademos",
     "url": "https://github.com/Kaademos"

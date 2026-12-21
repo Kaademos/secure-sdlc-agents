@@ -224,12 +224,12 @@ settings = Settings()
 
 | ASVS Ref | Control | FastAPI Implementation |
 |----------|---------|----------------------|
-| V8.3.1 | Auth on all endpoints | `Depends(get_current_user)` on every protected endpoint |
-| V8.2.2 | Object-level authorisation | `resource.owner_id == current_user.id` check |
-| V2.2.1 | Input validation | Pydantic models with `Field` constraints |
-| V14.1.1 | Don't confirm resource existence | Return 404 (not 403) for resources the user can't see |
-| V3.5.2 | Rate limiting | slowapi or similar |
-| V4.1.1 | Security headers | Add `SecurityHeadersMiddleware` |
+| v5.0.0-8.2.1 | Auth on all endpoints | `Depends(get_current_user)` on every protected endpoint |
+| v5.0.0-8.2.2 | Object-level authorisation | `resource.owner_id == current_user.id` check |
+| v5.0.0-2.2.1 | Input validation | Pydantic models with `Field` constraints |
+| v5.0.0-8.2.2 | Don't confirm resource existence | Return 404 (not 403) for resources the user can't see |
+| v5.0.0-2.4.1 | Rate limiting | slowapi or similar |
+| v5.0.0-3.4.1, v5.0.0-3.4.4 | Security headers | Add `SecurityHeadersMiddleware` |
 
 ---
 

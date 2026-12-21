@@ -5,8 +5,8 @@
     "email": "kaademos@github.com"
   },
   "metadata": {
-    "description": "A team of 8 AI security specialists embedded in your coding workflow — covering every phase of the Secure SDLC from requirements to release gating.",
-    "version": "1.3.2"
+    "description": "Developer-first security workflows for AI-assisted software development. Translate security requirements into practical guardrails, reviewable evidence and repeatable verification.",
+    "version": "1.4.0"
   },
   "plugins": [
     {
@@ -15,8 +15,8 @@
         "source": "github",
         "repo": "Kaademos/secure-sdlc-agents"
       },
-      "description": "8 AI security specialist agents for the full Secure SDLC: threat modelling, AppSec, GRC, IaC review, AI/LLM security, and release gating. Works with Claude Code, Cursor, Windsurf, and any MCP-compatible tool.",
-      "version": "1.3.2",
+      "description": "8 specialist agents that draft security requirements (OWASP ASVS 5.0.0), threat models, code and IaC reviews, compliance mappings and release sign-offs as reviewable evidence. Advisory output that complements human expertise and deterministic controls. Works with Claude Code, Cursor, Windsurf, and any MCP-compatible tool.",
+      "version": "1.4.0",
       "author": {
         "name": "Kaademos"
       },

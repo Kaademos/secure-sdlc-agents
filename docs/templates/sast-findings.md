@@ -36,7 +36,7 @@
 **Status:** Confirmed / False Positive / Needs Review / Resolved
 **CWE:** [CWE-XXX — Name]
 **OWASP Top 10:** [A0X:Year — Category] *(if applicable)*
-**ASVS Ref:** [V.X.Y.Z] *(from security-requirements.md)*
+**ASVS Ref:** [v5.0.0-X.Y.Z] *(from security-requirements.md)*
 
 **What the scanner found:**
 ```

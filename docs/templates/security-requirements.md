@@ -3,6 +3,7 @@
 **Feature:** [Brief description of what is being built]
 **Date:** [YYYY-MM-DD]
 **Author:** Product Manager Agent + [Human reviewer]
+**ASVS Version:** 5.0.0
 **ASVS Target Level:** L1 / L2 / L3
 **Status:** Draft / Review / Approved
 
@@ -24,7 +25,7 @@ List every actor that interacts with this feature:
 
 | ID | Requirement | ASVS Ref | Priority | Acceptance Criteria | Status |
 |----|-------------|----------|----------|---------------------|--------|
-| SR-001 | [Requirement text] | V[X.Y.Z] | MUST / SHOULD / MAY | [Testable criterion] | Open |
+| SR-001 | [Requirement text] | v5.0.0-[X.Y.Z] | MUST / SHOULD / MAY | [Testable criterion] | Open |
 | SR-002 | | | | | |
 | SR-003 | | | | | |
 
@@ -33,19 +34,29 @@ List every actor that interacts with this feature:
 - SHOULD — strong preference; requires documented justification to defer
 - MAY — nice to have; defer if time-constrained
 
-**Common ASVS references by topic:**
+**ASVS 5.0.0 chapters by topic** (ASVS 4.0 chapter numbers are different — do not reuse them):
 
-| Topic | ASVS Chapter |
-|-------|-------------|
-| Authentication | V2 |
-| Session management | V3 |
-| Access control | V4 |
-| Input validation | V5 |
-| Cryptography | V6 |
-| Error handling / logging | V7 |
-| Data protection | V8 |
-| Communications security | V9 |
-| API security | V13 |
+| Topic | ASVS 5.0.0 chapter |
+|-------|--------------------|
+| Output encoding, injection, sanitisation | V1 |
+| Input validation, business logic, anti-automation | V2 |
+| Browser security (cookies, CSP, CORS, CSRF) | V3 |
+| API and web service | V4 |
+| File handling | V5 |
+| Authentication | V6 |
+| Session management | V7 |
+| Authorisation | V8 |
+| Self-contained tokens (JWT) | V9 |
+| OAuth and OIDC | V10 |
+| Cryptography | V11 |
+| Secure communication (TLS) | V12 |
+| Configuration and secrets | V13 |
+| Data protection | V14 |
+| Secure coding, dependencies | V15 |
+| Logging and error handling | V16 |
+
+Write each reference in versioned form — `v5.0.0-8.2.2` — and check the document with
+`secure-sdlc asvs verify docs/`. Look a requirement up with `secure-sdlc asvs show v5.0.0-8.2.2`.
 
 ---
 

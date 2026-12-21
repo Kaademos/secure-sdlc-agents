@@ -23,7 +23,7 @@ test("CLI --version matches package.json", { skip: !depsInstalled && "deps not i
 
 test("CLI --help lists the core commands", { skip: !depsInstalled && "deps not installed" }, () => {
   const help = run(["--help"]);
-  for (const cmd of ["init", "kickoff", "status", "gate", "review", "install-mcp", "paths"]) {
+  for (const cmd of ["init", "kickoff", "status", "gate", "review", "install-mcp", "paths", "asvs", "demo"]) {
     assert.match(help, new RegExp(`\\b${cmd}\\b`), `--help should list "${cmd}"`);
   }
 });
@@ -159,4 +159,29 @@ test("MCP server reports the version declared in mcp/package.json", { skip: !dep
   });
   const response = JSON.parse(out.trim().split("\n")[0]);
   assert.equal(response.result.serverInfo.version, version);
+});
+
+// The two-minute demo is the first thing a new user runs. It must work from a
+// clean checkout with no API key and no network, and every enforced step must
+// actually fire — a demo that "passes" without blocking anything proves nothing.
+test("demo runs offline and every enforced control blocks", { skip: !depsInstalled && "deps not installed" }, () => {
+  const out = run(["demo"], { env: { ...process.env, NO_COLOR: "1", FORCE_COLOR: "0" } });
+  assert.match(out, /Commit rejected by the pre-commit hook/, "step 2: the hook must block the commit");
+  assert.match(out, /v5\.0\.0-8\.9\.9\s+— no such requirement in ASVS 5\.0\.0/, "step 3: invented reference caught");
+  assert.match(out, /v4\.0\.3-2\.4\.1\s+— ASVS 4\.0\.3 IDs are not valid in 5\.0\.0/, "step 3: stale reference caught");
+  assert.match(out, /NO-GO\. The evidence is complete/, "step 4: the gate must block on open CRITICAL findings");
+  assert.doesNotMatch(out, /Unexpected/, "no step may report an unexpected outcome");
+  assert.match(out, /ADVISORY/, "the AI step must be labelled advisory");
+});
+
+// Regression guard (v1.4.0): the MCP release-gate tool asked for the template
+// "release-sign-off", which was renamed in v1.3.2 — the tool silently stopped
+// including the sign-off template in its output.
+test("every template the MCP server asks for exists", () => {
+  const server = readFileSync(join(ROOT, "mcp", "src", "server.js"), "utf-8");
+  const names = [...server.matchAll(/readTemplate\("([^"]+)"\)/g)].map((m) => m[1]);
+  assert.ok(names.length > 0);
+  for (const name of names) {
+    assert.ok(existsSync(join(ROOT, "docs", "templates", `${name}.md`)), `docs/templates/${name}.md is requested by the MCP server but does not exist`);
+  }
 });

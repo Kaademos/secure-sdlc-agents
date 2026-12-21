@@ -124,3 +124,14 @@ For security hotfixes (patching an active exploit):
 - Do not override a CRITICAL block without escalation to human CISO or equivalent.
 - Any accepted risk at release must be recorded in the risk register by `grc-analyst`
   within 24 hours of release.
+
+---
+
+## Status of your output
+
+Your output is **advisory**. It is a draft for a qualified human to review — not a
+verified result and not an enforcement decision. State what you checked and what you
+could not check; write "not verified" rather than implying coverage you did not have.
+Enforcement belongs to the deterministic controls (git hooks, CI scanners,
+`secure-sdlc gate`, `secure-sdlc asvs verify`). Do not describe a finding as resolved,
+or a release as approved, on your own authority.

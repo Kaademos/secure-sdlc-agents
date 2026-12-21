@@ -1,7 +1,7 @@
 {
   "name": "@kaademos/secure-sdlc",
-  "version": "1.3.2",
-  "description": "Secure SDLC agent team — CLI to scaffold docs, hooks, CI, and MCP-ready security workflows",
+  "version": "1.4.0",
+  "description": "Developer-first security workflows for AI-assisted software development: advisory AI agents plus enforced, deterministic checks (git hooks, release gate, OWASP ASVS 5.0.0 reference verification).",
   "type": "module",
   "bin": {
     "secure-sdlc": "./cli/bin/secure-sdlc.js"
@@ -13,6 +13,7 @@
     "mcp/README.md",
     "mcp/src",
     "docs/templates",
+    "examples/demo-app",
     "hooks",
     "stacks",
     "skills",
@@ -31,7 +32,10 @@
     "sdlc": "node cli/bin/secure-sdlc.js",
     "test": "node --test test/*.test.js",
     "test:pack": "npm pack --dry-run --ignore-scripts 2>&1",
-    "ci": "npm test && npm run test:pack"
+    "ci": "npm test && npm run test:pack",
+    "bench:controls": "node bench/controls/run.mjs",
+    "bench:agents": "node bench/agent-eval/run.mjs",
+    "bench:agents:score": "node bench/agent-eval/score.mjs"
   },
   "keywords": [
     "security",
@@ -44,7 +48,10 @@
     "cursor",
     "mcp",
     "ai-coding",
-    "secure-by-default"
+    "secure-by-default",
+    "asvs-5.0",
+    "devsecops",
+    "security-gate"
   ],
   "license": "MIT",
   "repository": {

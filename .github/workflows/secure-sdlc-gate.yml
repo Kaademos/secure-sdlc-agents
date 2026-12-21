@@ -17,6 +17,14 @@ permissions:
   pull-requests: write
   security-events: write
 
+# Everything in this workflow is an ENFORCED control: deterministic tools, no
+# model, no AI API key. The AI agents are advisory and run on a developer's
+# machine; nothing they say can pass or fail a job here.
+#
+# The Secure SDLC CLI is pinned to an exact version. Bump it deliberately.
+env:
+  SECURE_SDLC_CLI: "@kaademos/secure-sdlc@1.4.0"
+
 jobs:
   # ────────────────────────────────────────────────────────────────
   # SDLC Artefact Gate
@@ -34,6 +42,8 @@ jobs:
 
       - name: Check required security artefacts
         id: artefact-check
+        env:
+          TARGET: ${{ github.base_ref }}
         run: |
           set +e
           BLOCKERS=()
@@ -72,8 +82,6 @@ jobs:
           }
           
           # PLAN phase artefacts — required for all PRs to main/master
-          TARGET="${{ github.base_ref }}"
-          
           if [[ "$TARGET" == "main" || "$TARGET" == "master" ]]; then
             check_artefact "docs/security-requirements.md" "product-manager / PLAN" "true"
             check_artefact "docs/risk-register.md" "grc-analyst / PLAN" "true"
@@ -102,6 +110,17 @@ jobs:
           else
             echo "GATE_RESULT=PASS" >> $GITHUB_OUTPUT
             echo "All required artefacts present."
+          fi
+
+      # Every ASVS reference in docs/ must name a requirement that exists in
+      # OWASP ASVS 5.0.0 and must state its version (v5.0.0-X.Y.Z). Catches
+      # invented and out-of-date control IDs in AI-drafted artefacts.
+      - name: Verify ASVS references
+        run: |
+          if [ -d docs ]; then
+            npx --yes "$SECURE_SDLC_CLI" asvs verify docs --strict
+          else
+            echo "No docs/ directory — nothing to verify."
           fi
 
   # ────────────────────────────────────────────────────────────────
@@ -333,32 +352,26 @@ jobs:
           node-version: '20'
 
       - name: Run release gate
+        env:
+          VERSION: ${{ github.event.inputs.release_version }}
         run: |
-          VERSION="${{ github.event.inputs.release_version }}"
-          echo "Running release gate for $VERSION"
-          
-          # Check all release artefacts
-          BLOCKERS=()
-          
-          for file in \
-            "docs/security-requirements.md" \
-            "docs/risk-register.md" \
-            "docs/threat-model.md" \
-            "docs/sast-findings.md" \
-            "docs/test-security-report.md"; do
-            if [ ! -f "$file" ]; then
-              BLOCKERS+=("MISSING: $file")
-            fi
-          done
-          
-          if [ ${#BLOCKERS[@]} -gt 0 ]; then
-            echo "::error::Release gate FAILED for $VERSION"
-            for b in "${BLOCKERS[@]}"; do
-              echo "::error::$b"
-            done
+          # The same deterministic gate developers run locally: evidence present
+          # and filled in, ASVS references valid, no open CRITICAL/HIGH finding.
+          # --json is written to the job summary as machine-readable evidence.
+          set +e
+          npx --yes "$SECURE_SDLC_CLI" gate "$VERSION" --block-on critical,high --json > gate-result.json
+          STATUS=$?
+          set -e
+          {
+            echo "### Release security gate — $VERSION"
+            echo '```json'
+            cat gate-result.json
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat gate-result.json
+          if [ "$STATUS" -ne 0 ]; then
+            echo "::error::Release gate NO-GO for $VERSION — see blockers above"
             exit 1
           fi
-          
-          echo "Release gate PASSED for $VERSION"
-          echo "Generate formal sign-off with:"
-          echo "  claude --agent release-manager 'Run pre-release security checklist for $VERSION'"
+          echo "Release gate GO for $VERSION."
+          echo "GO means the evidence is present and records no open blocker; a human still signs the release."

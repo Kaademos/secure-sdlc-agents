@@ -2,25 +2,35 @@
 name: "Secure SDLC: Release Gate"
 command: |
   # ── Secure SDLC Release Gate ────────────────────────────────────────────────
-  # Runs the full pre-release security checklist.
+  # Runs the enforced release gate, then asks the agents to draft the sign-off.
   # ALL CRITICAL must be resolved. HIGH must be resolved or have accepted risk.
 
   echo "🟢 RELEASE PHASE — Security Gate for {{version}}"
   echo ""
 
-  # CLI gate check (artefact presence + open findings heuristic)
+  # 1. ENFORCED — deterministic gate (no model). Its exit code is the decision.
+  #    If it says NO-GO, stop: an agent must not be asked to argue it into a GO.
   if command -v secure-sdlc &> /dev/null; then
-    secure-sdlc gate {{version}}
+    if ! secure-sdlc gate {{version}} --block-on critical,high; then
+      echo ""
+      echo "🚫 Enforced gate: NO-GO. Resolve the blockers above, then re-run."
+      return 1 2>/dev/null || exit 1
+    fi
+    echo ""
+  else
+    echo "⚠  secure-sdlc CLI not found — the enforced gate did NOT run."
+    echo "   Install it (npm install -g @kaademos/secure-sdlc) before treating any sign-off as valid."
     echo ""
   fi
 
-  # Formal release manager sign-off
-  echo "Release Manager: formal go/no-go decision..."
+  # 2. ADVISORY — the release-manager agent drafts the sign-off for a human to review.
+  echo "Release Manager: drafting sign-off and go/no-go recommendation (advisory)..."
   claude --agent release-manager \
     "Run pre-release security checklist for {{version}}. \
      Check artefacts in docs/. \
      Apply severity gates: CRITICAL = block, HIGH without accepted risk = block. \
-     Produce formal go/no-go decision and save to docs/release-security-sign-off.md."
+     Draft the sign-off with a go/no-go recommendation for a named human to approve, \
+     and save it to docs/release-security-sign-off.md."
 
   echo ""
 
@@ -32,7 +42,7 @@ command: |
      Save to docs/audit-evidence/compliance-attestation-{{version}}.md."
 
   echo ""
-  echo "Release gate complete. Check docs/release-security-sign-off.md for the decision."
+  echo "docs/release-security-sign-off.md is an AI-drafted recommendation — review and sign it."
 tags:
   - security
   - sdlc

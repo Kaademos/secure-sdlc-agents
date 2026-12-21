@@ -249,13 +249,13 @@ client errors — never write `err.Error()` (which can leak DSNs, paths, SQL) in
 
 | ASVS Ref | Control | Go Implementation |
 |----------|---------|-------------------|
-| V2.2.1 | Input validation | `go-playground/validator` on bound structs |
-| V1.3.1 | Output encoding (XSS) | `html/template`; sanitise with `bluemonday` |
-| V1.2.4 | No SQL injection | `database/sql` placeholders; GORM `?` params |
-| V1.2.5 | No OS command injection | `exec.Command` with arg slices, no `sh -c` |
-| V11.4.2 | Password storage | `bcrypt` (cost ≥ 12) or `argon2id` |
-| V3.5.1 | CSRF | `gorilla/csrf` for cookie-based sessions |
-| V4.1.1 | Security headers | `unrolled/secure` middleware |
+| v5.0.0-2.2.1 | Input validation | `go-playground/validator` on bound structs |
+| v5.0.0-1.2.1, v5.0.0-1.3.1 | Output encoding (XSS) | `html/template`; sanitise with `bluemonday` |
+| v5.0.0-1.2.4 | No SQL injection | `database/sql` placeholders; GORM `?` params |
+| v5.0.0-1.2.5 | No OS command injection | `exec.Command` with arg slices, no `sh -c` |
+| v5.0.0-11.4.2 | Password storage | `bcrypt` (cost ≥ 12) or `argon2id` |
+| v5.0.0-3.5.1 | CSRF | `gorilla/csrf` for cookie-based sessions |
+| v5.0.0-3.4.1, v5.0.0-3.4.3, v5.0.0-3.4.4 | Security headers | `unrolled/secure` middleware |
 
 ---
 

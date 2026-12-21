@@ -225,12 +225,12 @@ session fixation, and many other Rails-specific issues.
 
 | ASVS Ref | Control | Rails Implementation |
 |----------|---------|---------------------|
-| V6.2.1 | Password complexity | Devise validates :password strength |
-| V6.3.1 | Account lockout | Devise :lockable |
-| V8.3.1 | Auth on all actions | `before_action :authenticate_user!` |
-| V8.2.2 | Object-level auth | Pundit policies with `authorize @resource` |
-| V1.2.4 | No SQL injection | ActiveRecord ORM; never string-interpolate in where() |
-| V3.5.1 | CSRF | `protect_from_forgery` (default) |
+| v5.0.0-6.2.1 | Password length and strength | Devise validates :password strength |
+| v5.0.0-6.3.1 | Account lockout | Devise :lockable |
+| v5.0.0-8.2.1 | Auth on all actions | `before_action :authenticate_user!` |
+| v5.0.0-8.2.2 | Object-level auth | Pundit policies with `authorize @resource` |
+| v5.0.0-1.2.4 | No SQL injection | ActiveRecord ORM; never string-interpolate in where() |
+| v5.0.0-3.5.1 | CSRF | `protect_from_forgery` (default) |
 
 ---
 

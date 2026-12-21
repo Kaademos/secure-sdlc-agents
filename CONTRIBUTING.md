@@ -23,6 +23,15 @@ Do not commit `node_modules/`, `cli/node_modules/`, or `mcp/node_modules/`. The 
 
 ## What makes a good contribution
 
+**Highest value — evidence:**
+- A labelled sample that a control gets wrong, added to `bench/controls/` (a secret format
+  the hook misses, a findings document the gate misreads). Add the sample with an honest
+  label; do not adjust labels to improve a figure
+- A harder evaluation target than `examples/demo-app/`, so the agent comparison is no
+  longer saturated — or an evaluation of an agent that has none yet
+- A corrected ASVS mapping, with the official requirement text that shows why
+- A report of an agent giving wrong guidance on real code
+
 **High value:**
 - Corrections to security guidance that is inaccurate or out of date
 - Additional compliance framework mappings (HIPAA, FedRAMP, DORA, NIS2, etc.)
@@ -32,9 +41,28 @@ Do not commit `node_modules/`, `cli/node_modules/`, or `mcp/node_modules/`. The 
 
 **Also welcome:**
 - Typo fixes and clarity improvements
-- Better ASVS control references
 - Additional elicitation questions in the product-manager agent
 - Tool-specific output formats (e.g. Semgrep, Checkmarx, tfsec output templates)
+
+---
+
+## Claims need evidence
+
+This project describes what it does in terms that can be checked. When you change it:
+
+- **Do not add a capability claim without a measurement.** "Detects X" belongs in the
+  README only once a benchmark in `bench/` shows it, with its misses listed.
+- **Keep advisory and enforced apart.** Anything a language model produces is advisory and
+  must never decide a gate. Anything that blocks must be deterministic and must not call a
+  model. See [docs/advisory-vs-enforced.md](docs/advisory-vs-enforced.md).
+- **Cite ASVS 5.0.0 in versioned form** (`v5.0.0-8.2.2`), after reading the requirement:
+  `node cli/bin/secure-sdlc.js asvs show v5.0.0-8.2.2`. The test suite rejects invalid or
+  unversioned references anywhere in the repository.
+- **Refresh figures you affect.** `npm run bench:controls -- --write` after changing a
+  hook, the gate, the ASVS check or a corpus. `npm test` fails if committed results, or
+  the prose quoting them, are stale.
+- **Write down what does not work.** A new limitation goes in
+  [docs/limitations.md](docs/limitations.md) in the same pull request.
 
 ---
 

@@ -42,16 +42,16 @@ claude --agent product-manager \
 
 | ID | Requirement | Reference | Priority |
 |----|-------------|-----------|----------|
-| SR-001 | Use the authorization-code flow — the implicit (`token`) and ROPC (`password`) grants are prohibited | ASVS V10.4.4 | MUST |
-| SR-002 | `redirect_uri` validated against a pre-registered, client-specific allow-list using **exact string comparison** — no wildcards, no prefix/substring matching | ASVS V10.4.1 | MUST |
-| SR-003 | PKCE used on every authorization request with `code_challenge_method=S256` (never `plain`) — the SPA is a public client | ASVS V10.4.6 | MUST |
-| SR-004 | A cryptographically random, single-use `state` (or PKCE) value, unguessable and bound to the user-agent session, verified on callback (CSRF defence) | ASVS V10.2.1, V10.1.2 | MUST |
-| SR-005 | OIDC `nonce` generated, sent, and verified against the ID token's `nonce` claim to prevent ID-token replay | ASVS V10.5.1 | MUST |
-| SR-006 | ID token validated: signature (JWKS), `iss`, `exp`, and `aud` equal to this client's `client_id` | ASVS V10.5.4 | MUST |
-| SR-007 | The `code` is exchanged for tokens **server-side** via an authenticated confidential-client backchannel request; tokens never exposed to the SPA | ASVS V10.4.10 | MUST |
-| SR-008 | The authorization code is single-use and short-lived (≤ 10 min at L2); reused codes are rejected and related tokens revoked | ASVS V10.4.2, V10.4.3 | MUST |
-| SR-009 | Account linking keys on the IdP `iss`+`sub` (stable, non-reassignable identifiers), not on email; require `email_verified=true` before associating | ASVS V10.3.3 | MUST |
-| SR-010 | Session cookie issued after login is `Secure` + `HttpOnly` + `SameSite`; all auth events (success **and** failure) logged with metadata (outcome, IdP, `sub` hashed, timestamp, IP) and no tokens in cleartext | ASVS V3.3.1, V3.3.2, V3.3.4 (cookie); V16.3.1, V16.2.1, V16.2.5 (logging) | MUST |
+| SR-001 | Use the authorization-code flow — the implicit (`token`) and ROPC (`password`) grants are prohibited | ASVS v5.0.0-10.4.4 | MUST |
+| SR-002 | `redirect_uri` validated against a pre-registered, client-specific allow-list using **exact string comparison** — no wildcards, no prefix/substring matching | ASVS v5.0.0-10.4.1 | MUST |
+| SR-003 | PKCE used on every authorization request with `code_challenge_method=S256` (never `plain`) — the SPA is a public client | ASVS v5.0.0-10.4.6 | MUST |
+| SR-004 | A cryptographically random, single-use `state` (or PKCE) value, unguessable and bound to the user-agent session, verified on callback (CSRF defence) | ASVS v5.0.0-10.2.1, v5.0.0-10.1.2 | MUST |
+| SR-005 | OIDC `nonce` generated, sent, and verified against the ID token's `nonce` claim to prevent ID-token replay | ASVS v5.0.0-10.5.1 | MUST |
+| SR-006 | ID token validated: signature (JWKS), `iss`, `exp`, and `aud` equal to this client's `client_id` | ASVS v5.0.0-10.5.4 | MUST |
+| SR-007 | The `code` is exchanged for tokens **server-side** via an authenticated confidential-client backchannel request; tokens never exposed to the SPA | ASVS v5.0.0-10.4.10 | MUST |
+| SR-008 | The authorization code is single-use and short-lived (≤ 10 min at L2); reused codes are rejected and related tokens revoked | ASVS v5.0.0-10.4.2, v5.0.0-10.4.3 | MUST |
+| SR-009 | Account linking keys on the IdP `iss`+`sub` (stable, non-reassignable identifiers), not on email; require `email_verified=true` before associating | ASVS v5.0.0-10.5.2 | MUST |
+| SR-010 | Session cookie issued after login is `Secure` + `HttpOnly` + `SameSite`; all auth events (success **and** failure) logged with metadata (outcome, IdP, `sub` hashed, timestamp, IP) and no tokens in cleartext | ASVS v5.0.0-3.3.1, v5.0.0-3.3.2, v5.0.0-3.3.4 (cookie); v5.0.0-16.3.1, v5.0.0-16.2.1, v5.0.0-16.2.5 (logging) | MUST |
 
 **Product-manager note:** SR-002 and SR-004 are the two requirements that, if skipped, turn
 this feature into an account-takeover vector. Escalated to `appsec-engineer` to threat model
@@ -105,7 +105,7 @@ claude --agent appsec-engineer \
 | T-006 | Spoofing | Account-linking by email without `email_verified` lets an attacker pre-register a victim's email and hijack the linked account | HIGH |
 
 **Critical note from threat model:** `redirect_uri` validation MUST be exact string comparison
-against a client-specific allow-list (ASVS V10.4.1; RFC 9700). The only sanctioned exception
+against a client-specific allow-list (ASVS v5.0.0-10.4.1; RFC 9700). The only sanctioned exception
 is varying ports on `localhost` for native apps — which does **not** apply to this web app.
 Reject anything that is not byte-for-byte equal to a registered URI.
 
@@ -128,7 +128,7 @@ claude --agent dev-lead "Review PR #58 — Google OAuth login and callback endpo
     const ok = redirectUri.startsWith('https://app.example.com');
     // matches https://app.example.com.evil.com AND https://app.example.com/../x
 
-Exact-match against a fixed allow-list (ASVS V10.4.1 / SR-002):
+Exact-match against a fixed allow-list (ASVS v5.0.0-10.4.1 / SR-002):
 
     const ALLOWED_REDIRECTS = new Set(['https://app.example.com/auth/callback']);
     if (!ALLOWED_REDIRECTS.has(redirectUri)) {
@@ -253,12 +253,12 @@ third-party risk recorded and accepted by GRC.
 ## Key lessons from this example
 
 **`redirect_uri` must be an exact string match.** This is the single most important OAuth
-control (ASVS V10.4.1; RFC 9700). `startsWith`, regex, and wildcard-subdomain matching are all
+control (ASVS v5.0.0-10.4.1; RFC 9700). `startsWith`, regex, and wildcard-subdomain matching are all
 bypassable. Register the full callback URI and compare for byte-for-byte equality — and pin
 it server-side so a request can never influence it. The only sanctioned exception is
 `localhost` port variation for native apps, which does not apply to web apps.
 
-**PKCE is not just for mobile.** ASVS V10.4.6 and RFC 9700 require PKCE (with `S256`) for all
+**PKCE is not just for mobile.** ASVS v5.0.0-10.4.6 and RFC 9700 require PKCE (with `S256`) for all
 public clients — a browser SPA is public — and recommend it even for confidential clients.
 PKCE is what neutralises authorization-code injection: a stolen code is worthless without the
 original `code_verifier`.

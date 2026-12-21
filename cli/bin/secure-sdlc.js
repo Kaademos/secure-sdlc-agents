@@ -18,7 +18,8 @@ async function loadCommand(name) {
 program
   .name("secure-sdlc")
   .description(
-    "Secure SDLC agent team — bring security specialists into any AI-assisted workflow"
+    "Developer-first security workflows for AI-assisted software development.\n" +
+      "Advisory AI guidance (agents) plus enforced, deterministic checks (hooks, gate, asvs verify)."
   )
   .version(version);
 
@@ -59,12 +60,49 @@ program
 
 program
   .command("gate")
-  .description("Run the pre-release security gate (go/no-go)")
+  .description("Run the pre-release security gate (go/no-go) — deterministic, no model")
   .argument("<version>", "Release version (e.g. v1.2.0)")
   .option("-p, --path <path>", "Project root / docs path", process.cwd())
+  .option("--block-on <levels>", "Severities of open finding that block: critical | critical,high", "critical")
+  .option("--json", "Machine-readable result on stdout (exit code unchanged)")
   .action(async (version, options) => {
     const run = await loadCommand("gate");
     await run(version, options);
+  });
+
+const asvs = program
+  .command("asvs")
+  .description("Check OWASP ASVS 5.0.0 references against the bundled requirement list — deterministic, no model");
+
+asvs
+  .command("verify")
+  .description("Fail if any ASVS reference names a requirement that does not exist in ASVS 5.0.0")
+  .argument("[paths...]", "Files or directories to scan (default: docs/)")
+  .option("-p, --path <path>", "Project root path", process.cwd())
+  .option("--strict", "Also fail on references that do not state the ASVS version")
+  .option("--json", "Machine-readable result on stdout")
+  .action(async (paths, options) => {
+    const mod = await import("../src/commands/asvs.js");
+    await mod.verify(paths, options);
+  });
+
+asvs
+  .command("show")
+  .description("Print the official text of one ASVS 5.0.0 requirement")
+  .argument("<id>", "Requirement, e.g. v5.0.0-8.2.2 or V8.2.2")
+  .option("--json", "Machine-readable result on stdout")
+  .action(async (id, options) => {
+    const mod = await import("../src/commands/asvs.js");
+    await mod.show(id, options);
+  });
+
+program
+  .command("demo")
+  .description("Two-minute local demonstration on a deliberately vulnerable app — no API key, no network")
+  .option("--keep", "Keep the temporary demo project instead of deleting it")
+  .action(async (options) => {
+    const run = await loadCommand("demo");
+    await run(options);
   });
 
 program

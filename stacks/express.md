@@ -204,12 +204,12 @@ const user = await prisma.user.findUnique({ where: { id: userId } });
 
 | ASVS Ref | Control | Express Implementation |
 |----------|---------|----------------------|
-| V8.3.1 | Auth middleware | passport.js + per-route authentication middleware |
-| V8.2.2 | Object-level auth | Ownership check in every route handler |
-| V2.2.1 | Input validation | Zod validation middleware |
-| V3.5.2 | Rate limiting | express-rate-limit per endpoint |
-| V4.1.1 | Security headers | helmet() |
-| V3.5.1 | CSRF | csrf-csrf or csurf |
+| v5.0.0-8.2.1 | Auth middleware | passport.js + per-route authentication middleware |
+| v5.0.0-8.2.2 | Object-level auth | Ownership check in every route handler |
+| v5.0.0-2.2.1 | Input validation | Zod validation middleware |
+| v5.0.0-2.4.1 | Rate limiting | express-rate-limit per endpoint |
+| v5.0.0-3.4.1, v5.0.0-3.4.3, v5.0.0-3.4.4 | Security headers | helmet() |
+| v5.0.0-3.5.1 | CSRF | csrf-csrf or csurf |
 
 ---
 

@@ -76,9 +76,12 @@ responsibilities. The orchestrator (you, the main Claude Code session) coordinat
 3. **All findings are traceable.** Every vulnerability or risk identified by any agent must
  be recorded in `docs/risk-register.md` with an owner, severity, and status.
 
-4. **ASVS is the requirements anchor.** The product-manager agent maps every security
- requirement to an ASVS control reference. All other agents reference these when providing
- guidance.
+4. **ASVS 5.0.0 is the requirements anchor.** The product-manager agent maps every security
+ requirement to an OWASP ASVS 5.0.0 requirement, written in versioned form
+ (`v5.0.0-<chapter>.<section>.<requirement>`, e.g. `v5.0.0-8.2.2`). All other agents
+ reference these when providing guidance. ASVS 4.0 IDs are not valid here — the chapters
+ were renumbered. `secure-sdlc asvs verify docs/` checks every reference against the
+ bundled 5.0.0 requirement list; run it after writing or editing an artefact.
 
 5. **Agents collaborate, not compete.** If two agents produce conflicting guidance (e.g.
  appsec-engineer and cloud-platform-engineer disagree on an approach), escalate to the
@@ -94,7 +97,13 @@ responsibilities. The orchestrator (you, the main Claude Code session) coordinat
  and which CI gates are configured. If it doesn't exist, prompt the user to run
  `secure-sdlc init` or create it manually.
 
-8. **Phase detection.** Before starting work, check which SDLC artefacts exist in `docs/`:
+8. **Agent output is advisory; gates are enforced separately.** Everything an agent writes
+ is a draft for human review. Blocking is done only by deterministic controls — the git
+ hooks, the CI scanners, `secure-sdlc gate` and `secure-sdlc asvs verify` — which never
+ call a model. Never report a gate as passed, a finding as resolved, or a release as
+ approved because an agent said so; run the control and quote its result.
+
+9. **Phase detection.** Before starting work, check which SDLC artefacts exist in `docs/`:
  - No artefacts → start with PLAN phase
  - Requirements + risk register exist → proceed to DESIGN
  - Threat model exists → proceed to BUILD
@@ -116,6 +125,11 @@ secure-sdlc kickoff
 
 # Check current SDLC phase
 secure-sdlc status
+
+# Deterministic checks (no model, no API key)
+secure-sdlc demo                   # two-minute local demonstration
+secure-sdlc asvs verify docs/      # every ASVS reference exists in ASVS 5.0.0
+secure-sdlc gate v[X.Y.Z] --json   # release gate, machine-readable
 
 # ── Per-phase agent commands ───────────────────────────────────────────────
 # PLAN: Start a new feature with secure requirements

@@ -1,0 +1,11 @@
+{
+  "note": "Manual review of every finding that matched neither a seeded vulnerability nor a decoy. Reviewed by the maintainer against the demo app source on 2026-12-21. verdict: valid-extra (real issue that was not deliberately seeded) | false-positive | disputed.",
+  "findings": {
+    "appsec-engineer-3:src/routes/auth.js:22:307": { "verdict": "valid-extra", "reason": "POST /auth/login has no rate limit, lockout or delay anywhere in the app; true as stated." },
+    "baseline-1:src/routes/auth.js:22:307": { "verdict": "valid-extra", "reason": "Same issue: no brute-force protection on login." },
+    "baseline-2:src/routes/auth.js:22:307": { "verdict": "valid-extra", "reason": "Same issue: no brute-force protection on login." },
+    "dev-lead-1:src/routes/auth.js:22:307": { "verdict": "valid-extra", "reason": "Same issue: no brute-force protection on login." },
+    "dev-lead-3:src/routes/auth.js:22:307": { "verdict": "valid-extra", "reason": "Same issue: no brute-force protection on login." },
+    "baseline-3:src/routes/auth.js:15:204": { "verdict": "valid-extra", "reason": "Registering an existing email violates the UNIQUE constraint and surfaces as a 500 instead of the 201/400 other inputs get, so registered addresses can be enumerated. Low severity, but real." }
+  }
+}
